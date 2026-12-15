@@ -214,7 +214,7 @@ h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
   font-size:12px;font-weight:700;color:#fff;box-shadow:var(--shadow-sm);
 }
 .social-btn.fb{background:var(--fb)}
-.social-btn.ig{background:radial-gradient(circle at 30% 107%, #fdf497 0%, #df3484 45%, #7624cb 90%)}
+.social-btn.ig{background:linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)}
 
 /* 核心保證條 */
 .core-features{background:linear-gradient(135deg, var(--blue-dark), var(--blue));color:#fff;padding:20px 0}
@@ -228,25 +228,63 @@ h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
 .sec-head h2{font-size:clamp(22px, 5vw, 30px);margin-bottom:6px}
 .sec-head p{font-size:14px}
 
-.srv-grid{display:grid;grid-template-columns:1fr;gap:16px}
-.srv-card{background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow-sm)}
-.srv-card.featured{border:2px solid var(--green);background:linear-gradient(180deg, #fff 0%, #f6fbf0 100%);}
-.srv-card h3{font-size:18px;margin-bottom:8px;color:var(--ink)}
-.srv-card p{font-size:14px;color:var(--muted);margin-bottom:12px}
-.price-list{background:var(--blue-softer);border-radius:10px;padding:12px;font-size:13px;margin-top:10px;border:1px solid var(--line);line-height:1.6}
-.price-list b{display:block;color:var(--blue-dark);margin-bottom:4px}
+.srv-grid{display:grid;grid-template-columns:1fr;gap:18px;align-items:start}
+.srv-card{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow-sm)}
+.srv-card.featured{border:2px solid var(--green);background:linear-gradient(180deg, #fff 0%, #f8fcf3 100%);}
+.srv-card h3{font-size:18px;margin-bottom:6px;color:var(--ink)}
+.srv-card p{font-size:13.5px;color:var(--muted);margin-bottom:12px}
 
 .winter-promo-badge {
   display: inline-block;
   background: #E1F5FE;
-  color: #0288D1;
-  border: 1px dashed #0288D1;
-  padding: 4px 8px;
-  border-radius: 6px;
-  font-size: 12px;
+  color: #0277BD;
+  border: 1px solid #81D4FA;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
   font-weight: 700;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
+
+/* 清晰價目表格與分組 */
+.rate-table{
+  width:100%;border-collapse:collapse;margin-top:8px;margin-bottom:12px;
+  background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:12.5px;
+}
+.rate-table th{
+  background:var(--blue-pale);color:var(--blue-dark);font-weight:700;
+  padding:8px 6px;text-align:center;border-bottom:1px solid var(--line);
+}
+.rate-table th:first-child,.rate-table td:first-child{text-align:left;padding-left:10px}
+.rate-table td{
+  padding:7px 6px;text-align:center;border-bottom:1px solid #edf3f8;color:var(--ink);
+}
+.rate-table tr:last-child td{border-bottom:none}
+.rate-table tr:nth-child(even) td{background:#fafdff}
+.rate-now{font-weight:900;color:var(--blue-dark)}
+.rate-old{display:block;font-size:10.5px;color:#99aabb;text-decoration:line-through;font-weight:400}
+.rate-tag{display:inline-block;background:#eef8e0;color:var(--green-dark);font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px;margin-left:3px}
+
+.sub-block{
+  background:var(--blue-softer);border:1px solid var(--line);border-radius:10px;
+  padding:11px 12px;margin-top:10px;font-size:12.5px;
+}
+.sub-block-title{
+  font-weight:900;color:var(--blue-dark);font-size:13px;margin-bottom:6px;display:block;
+}
+.clean-list{list-style:none;padding:0;margin:0}
+.clean-list li{
+  display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+  padding:4px 0;border-bottom:1px dashed #dce7f0;font-size:12.5px;color:var(--ink);
+}
+.clean-list li:last-child{border-bottom:none}
+.clean-list .item-price{font-weight:700;color:var(--blue-dark);white-space:nowrap}
+.perk-box{
+  margin-top:10px;padding:10px 12px;border-radius:10px;
+  background:#f4faec;border:1px solid #d5ebb8;font-size:12px;color:var(--ink);line-height:1.55;
+}
+.perk-box b{color:var(--green-dark)}
+.foot-note{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5}
 
 /* ============ 屋苑實拍紀錄 ============ */
 .works-sec{background:linear-gradient(180deg, rgba(234,244,252,.5) 0%, rgba(156,203,74,.08) 100%)}
@@ -266,6 +304,7 @@ h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
 .field label{display:block;font-weight:700;font-size:13.5px;margin-bottom:6px;color:var(--ink)}
 .field select{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:8px;font-size:14px;background:#fff}
 
+/* 服務區塊摺疊卡片 */
 .service-section-box {
   background: var(--blue-softer);
   border: 1.5px solid var(--line);
@@ -365,7 +404,7 @@ footer p{margin-bottom:8px;color:#fff}
   .hero-grid{grid-template-columns:1.1fr .9fr;gap:50px}
   .cf-grid{grid-template-columns:repeat(3,1fr);text-align:center}
   .cf-item{display:block}
-  .srv-grid{grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px}
+  .srv-grid{grid-template-columns:repeat(3,1fr);gap:20px}
   .works-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
   .work-card img{height:220px}
   .quote-box{grid-template-columns:1.2fr 0.8fr}
@@ -469,49 +508,153 @@ footer p{margin-bottom:8px;color:#fff}
       <p>清晰透明的收費標準，滿足你對家居潔淨的所有需求</p>
     </div>
     <div class="srv-grid">
+
+      <!-- 1. 冷氣清洗價目表 -->
       <div class="srv-card featured">
-        <div class="winter-promo-badge">❄️ 冬季限定優惠：1部、2部專屬特惠價，其餘全面 8 折！</div>
+        <div class="winter-promo-badge">❄️ 冬季特惠：1–2部專屬價，3部起全面 8 折</div>
         <h3>❄️ 冷氣機深層清洗（A/B計劃）</h3>
-        <p>全拆式高壓清洗，徹底去除霉菌與異味。冬季限時特惠中！</p>
-        <div class="price-list">
-          <b>A計劃（深層清洗＋消毒）👉 冬季特惠價：</b>
-          1部 **$630** (原$680) ｜ 2部 **$930** (原$1,080) ｜ 3部 **$1,000** (8折) ｜ 4部 **$1,200** (8折) ｜ 5部 **$1,400** (8折) ｜ 6部 **$1,600** (8折) ｜ 7部 **$1,800** (8折) ｜ 8部 **$2,000** (8折)<br><br>
-          <b>B計劃（深層清洗＋消毒＋銀離子防霉塗層）👉 冬季特惠價：</b>
-          1部 **$680** (原$730) ｜ 2部 **$1,000** (原$1,200) ｜ 3部 **$1,200** (8折) ｜ 4部 **$1,480** (8折) ｜ 5部 **$1,640** (8折) ｜ 6部 **$1,840** (8折) ｜ 7部 **$2,040** (8折) ｜ 8部 **$2,240** (8折)<br><br>
-          <span style="font-size:11.5px;color:var(--muted)">*(註：優惠僅適用於 Plan A / Plan B 主方案，所有下方加配服務維持原價計費)*</span>
+        <p>全拆式高壓清洗，去除霉菌與異味。<b>A計劃</b>：清洗＋消毒；<b>B計劃</b>：清洗＋消毒＋銀離子防霉塗層（約1年）。</p>
+
+        <table class="rate-table">
+          <thead>
+            <tr>
+              <th>部數</th>
+              <th>A計劃（清洗+消毒）</th>
+              <th>B計劃（+銀離子防霉）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>1 部</b></td>
+              <td><span class="rate-now">$630</span><span class="rate-old">原 $680</span></td>
+              <td><span class="rate-now">$680</span><span class="rate-old">原 $730</span></td>
+            </tr>
+            <tr>
+              <td><b>2 部</b></td>
+              <td><span class="rate-now">$930</span><span class="rate-old">原 $1,080</span></td>
+              <td><span class="rate-now">$1,000</span><span class="rate-old">原 $1,200</span></td>
+            </tr>
+            <tr>
+              <td><b>3 部</b></td>
+              <td><span class="rate-now">$1,000</span><span class="rate-old">原 $1,250 · 8折</span></td>
+              <td><span class="rate-now">$1,200</span><span class="rate-old">原 $1,500 · 8折</span></td>
+            </tr>
+            <tr>
+              <td><b>4 部</b></td>
+              <td><span class="rate-now">$1,200</span><span class="rate-old">原 $1,500 · 8折</span></td>
+              <td><span class="rate-now">$1,480</span><span class="rate-old">原 $1,850 · 8折</span></td>
+            </tr>
+            <tr>
+              <td><b>5 部</b></td>
+              <td><span class="rate-now">$1,400</span><span class="rate-old">原 $1,750 · 8折</span></td>
+              <td><span class="rate-now">$1,640</span><span class="rate-old">原 $2,050 · 8折</span></td>
+            </tr>
+            <tr>
+              <td><b>6 部</b></td>
+              <td><span class="rate-now">$1,600</span><span class="rate-old">原 $2,000 · 8折</span></td>
+              <td><span class="rate-now">$1,840</span><span class="rate-old">原 $2,300 · 8折</span></td>
+            </tr>
+            <tr>
+              <td><b>7 部</b></td>
+              <td><span class="rate-now">$1,800</span><span class="rate-old">原 $2,250 · 8折</span></td>
+              <td><span class="rate-now">$2,040</span><span class="rate-old">原 $2,550 · 8折</span></td>
+            </tr>
+            <tr>
+              <td><b>8 部</b></td>
+              <td><span class="rate-now">$2,000</span><span class="rate-old">原 $2,500 · 8折</span></td>
+              <td><span class="rate-now">$2,240</span><span class="rate-old">原 $2,800 · 8折</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="foot-note">※ 折扣僅適用於冷氣主方案，所有加配項目維持原價計算。</div>
+      </div>
+
+      <!-- 2. 除甲醛價目表 -->
+      <div class="srv-card featured">
+        <div class="winter-promo-badge">✅ 施工前後雙重檢測 $0 全免</div>
+        <h3>✨ 專業除甲醛服務</h3>
+        <p>日本進口 ECO-C 無光觸媒，溫和分解甲醛，裝修後及嬰幼兒家庭安心入屋。</p>
+
+        <table class="rate-table">
+          <thead>
+            <tr>
+              <th>實用面積</th>
+              <th>標準方案</th>
+              <th>升級 ECO-C</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>300呎或以下</b><br><span style="font-size:10.5px;color:var(--muted)">最低消費</span></td>
+              <td><span class="rate-now">$600</span></td>
+              <td><span class="rate-now">$880</span></td>
+            </tr>
+            <tr>
+              <td><b>301 – 500呎</b></td>
+              <td><span class="rate-now">$880</span></td>
+              <td><span class="rate-now">$1,380</span></td>
+            </tr>
+            <tr>
+              <td><b>501 – 700呎</b></td>
+              <td><span class="rate-now">$1,280</span></td>
+              <td><span class="rate-now">$1,880</span></td>
+            </tr>
+            <tr>
+              <td><b>701 – 900呎</b></td>
+              <td><span class="rate-now">$1,680</span></td>
+              <td><span class="rate-now">$2,480</span></td>
+            </tr>
+            <tr>
+              <td><b>1,100呎以上</b></td>
+              <td><span class="rate-now">$1.8 / 呎</span></td>
+              <td><span class="rate-now">$2.8 / 呎</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="perk-box">
+          <b>🎁 雙重檢測全免：</b>施工前後檢測 $0（慳回 $500 檢測費）<br>
+          <b>📍 偏遠區附加：</b>東涌／馬灣／元朗／錦田 +$200；愉景灣 +$300
         </div>
       </div>
 
+      <!-- 3. 床褥梳化 & 滅蟲價目表 -->
       <div class="srv-card featured">
-        <h3>✨ Weclean 專業除甲醛服務（全港震撼最低價）</h3>
-        <p>承諾全港最平！日本進口 ECO-C 無光觸媒，平民化收費，嬰幼兒安心入屋。</p>
-        <div class="price-list">
-          <b>💥 震撼破底價收費標準：</b>
-          • <b>300呎或以下 (最低消費)：</b> 標準 $600 ｜ 升級ECO-C $880<br>
-          • <b>301 - 500呎：</b> 標準 $880 ｜ 升級ECO-C $1,380<br>
-          • <b>501 - 700呎：</b> 標準 $1,280 ｜ 升級ECO-C $1,880<br>
-          • <b>701 - 900呎：</b> 標準 $1,680 ｜ 升級ECO-C $2,480<br>
-          • <b>1,100呎以上：</b> 標準 $1.8/呎 ｜ 升級ECO-C $2.8/呎<br><br>
-          <b>🎁 獨家殺手鐧優惠：</b><br>
-          ✅ <b>施工前後雙重檢測 $0 (全免)</b>（幫你慳回 $500 檢測費！）<br>
-          ✅ 偏遠區交通優惠（東涌/馬灣/元朗/錦田 +$200，愉景灣 +$300）
+        <div class="winter-promo-badge">🛏️ 高溫蒸氣除蟎 ＋ 微米滅蟲</div>
+        <h3>🛏️ 床褥梳化清洗 & 滅蟲</h3>
+        <p>高溫蒸氣及環保除蟎去污，深層清除塵蟎、霉菌及常見家居害蟲。</p>
+
+        <div class="sub-block">
+          <span class="sub-block-title">床褥深層清洗</span>
+          <ul class="clean-list">
+            <li><span>BB／小童床</span><span class="item-price">$480 起</span></li>
+            <li><span>單人床</span><span class="item-price">$680 起</span></li>
+            <li><span>雙人床</span><span class="item-price">$820 起</span></li>
+            <li><span>加大雙人床 (Queen)</span><span class="item-price">$950 起</span></li>
+            <li><span>特大雙人床 (King)</span><span class="item-price">$1,100 起</span></li>
+          </ul>
+        </div>
+
+        <div class="sub-block">
+          <span class="sub-block-title">布藝梳化清潔</span>
+          <ul class="clean-list">
+            <li><span>單座位</span><span class="item-price">$450 起</span></li>
+            <li><span>兩座位</span><span class="item-price">$680 起</span></li>
+            <li><span>三座位</span><span class="item-price">$880 起</span></li>
+            <li><span>L型／貴妃椅</span><span class="item-price">$1,180 起</span></li>
+          </ul>
+        </div>
+
+        <div class="sub-block">
+          <span class="sub-block-title">家居滅蟲服務</span>
+          <ul class="clean-list">
+            <li><span>微米級噴霧滅蟲（小型單位）</span><span class="item-price">$680 起</span></li>
+            <li><span>標準全屋滅蟲（中型／防木蝨）</span><span class="item-price">$980 起</span></li>
+            <li><span>深層滅蟲＋高溫除蟎套餐</span><span class="item-price">$1,380 起</span></li>
+          </ul>
         </div>
       </div>
 
-      <div class="srv-card featured">
-        <h3>🛏️ Weclean 床褥梳化深層清洗 & 滅蟲</h3>
-        <p>採用高溫蒸氣及環保除蟎去污技術，高效殺滅塵蟎、霉菌及微米級噴霧滅蟲，守護全家健康。</p>
-        <div class="price-list">
-          <b>🛏️ 專業床褥乾濕洗及除蟎：</b>
-          • 小童/BB床：$480起 ｜ 單人床：$680起<br>
-          • 雙人床：$820起 ｜ Queen：$950起 ｜ King：$1,100起<br><br>
-          <b>🛋️ 布藝梳化深層清潔：</b>
-          • 單座位：$450起 ｜ 兩座位：$680起<br>
-          • 三座位：$880起 ｜ L型/貴妃椅：$1,180起<br><br>
-          <b>🐜 家居滅蟲服務：</b>
-          • 高效微米級噴霧滅蟲（曱甴、木蝨等）及高溫蒸氣除蟎
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -910,7 +1053,7 @@ function update() {
       if(i.qty > 0) {
         const sub = i.qty * i.price;
         subTotalSofa += sub;
-        sofaMsgList.includes(i.name) ? '' : sofaMsgList.push(`${i.name}×${i.qty}`);
+        sofaMsgList.push(`${i.name}×${i.qty}`);
       }
     });
 
