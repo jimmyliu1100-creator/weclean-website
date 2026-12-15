@@ -38,7 +38,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   font-family:"Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;
   color:var(--body); line-height:1.7; 
-  background: linear-gradient(135deg, rgba(240,247,252,.92) 0%, rgba(254,246,246,.92) 48%, rgba(244,251,240,.94) 100%);
+  background: linear-gradient(180deg, #EDF4FB 0%, #FFF7F6 45%, #F2FAEE 100%);
   font-size:15px; overflow-x:hidden;
   position: relative;
 }
@@ -50,13 +50,29 @@ body::before {
   top: 0; left: 0; right: 0; bottom: 0;
   background: url('assets/livingroom_watermark.jpg') no-repeat center center;
   background-size: cover;
-  opacity: 0.06;
+  opacity: 0.04;
   pointer-events: none;
   z-index: 0;
 }
-nav, header, div, section, footer {
+
+/* ============ 全站固定聖誕樹＋聖誕老人雪橇全景背景層 ============ */
+.xmas-bg-scene{
+  position:fixed;
+  top:30px; left:0; right:0; bottom:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+.xmas-bg-scene svg{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0.22;
+}
+
+nav, header, div.core-features, section, footer {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 /* ============ 聖誕飄雪特效（不阻擋點擊） ============ */
@@ -95,8 +111,8 @@ h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
 /* ============ 導航 ============ */
 .nav{
   position:fixed;top:30px;left:0;right:0;z-index:200;
-  background:rgba(255,255,255,.95);backdrop-filter:blur(14px);
-  border-bottom:2px solid rgba(198,40,40,.18);
+  background:rgba(255,255,255,.94);backdrop-filter:blur(14px);
+  border-bottom:2px solid rgba(198,40,40,.2);
 }
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:8px}
 
@@ -137,9 +153,8 @@ h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
 .hero{
   padding:132px 0 50px;
   background:
-    radial-gradient(900px 450px at 92% 2%, rgba(198,40,40,.11), transparent 60%),
-    radial-gradient(800px 400px at 10% 25%, rgba(27,124,201,.12), transparent 55%),
-    radial-gradient(700px 400px at 50% 90%, rgba(156,203,74,.14), transparent 60%);
+    radial-gradient(900px 450px at 92% 2%, rgba(198,40,40,.08), transparent 60%),
+    radial-gradient(800px 400px at 10% 25%, rgba(27,124,201,.09), transparent 55%);
 }
 .hero-grid{display:grid;grid-template-columns:1fr;gap:30px;align-items:center}
 
@@ -147,7 +162,7 @@ h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
   display: flex;
   align-items: center;
   gap: 16px;
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(10px);
   border: 2px solid rgba(198,40,40,.22);
   padding: 16px 20px;
@@ -157,10 +172,10 @@ h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
   position: relative;
 }
 .hero-logo-card::after{
-  content:"🎄✨";
+  content:"🎄🎅✨";
   position:absolute;
   top:10px;right:14px;
-  font-size:16px;
+  font-size:15px;
 }
 .hero-logo-card img{
   width: 85px;
@@ -181,7 +196,7 @@ h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
 }
 
 .badge-top{
-  display:inline-flex;gap:6px;align-items:center;background:#fff;border:1.5px solid var(--xmas-red);
+  display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.95);border:1.5px solid var(--xmas-red);
   padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;color:var(--xmas-red-dark);margin-bottom:14px;
   box-shadow: var(--shadow-sm);
 }
@@ -192,7 +207,7 @@ h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
 
 .highlight-price-tag {
   display: inline-block;
-  background: linear-gradient(135deg, #FFF5F5, #FFF8E1);
+  background: linear-gradient(135deg, rgba(255,245,245,.96), rgba(255,248,225,.96));
   border: 1.5px solid #E57373;
   color: #B71C1C;
   font-size: clamp(13.5px, 4vw, 17px);
@@ -283,8 +298,8 @@ h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
 .sec-head p{font-size:14px}
 
 .srv-grid{display:grid;grid-template-columns:1fr;gap:18px;align-items:start}
-.srv-card{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow-sm)}
-.srv-card.featured{border:2px solid rgba(198,40,40,.28);background:linear-gradient(180deg, #fff 0%, #fffafa 100%);}
+.srv-card{background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow-sm)}
+.srv-card.featured{border:2px solid rgba(198,40,40,.28);background:linear-gradient(180deg, rgba(255,255,255,.96) 0%, rgba(255,250,250,.96) 100%);}
 .srv-card h3{font-size:18px;margin-bottom:6px;color:var(--ink)}
 .srv-card p{font-size:13.5px;color:var(--muted);margin-bottom:12px}
 
@@ -340,9 +355,9 @@ h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
 .foot-note{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5}
 
 /* ============ 屋苑實拍紀錄 ============ */
-.works-sec{background:linear-gradient(180deg, rgba(234,244,252,.5) 0%, rgba(198,40,40,.05) 100%)}
+.works-sec{background:linear-gradient(180deg, rgba(234,244,252,.45) 0%, rgba(198,40,40,.04) 100%)}
 .works-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.work-card{background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.work-card{background:rgba(255,255,255,.95);border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
 .work-card img{width:100%;height:130px;object-fit:cover}
 .work-info{padding:10px}
 .work-info b{display:block;font-size:13px;color:var(--ink);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -350,7 +365,7 @@ h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
 
 /* ============ 四合一綜合報價器 ============ */
 .quote-sec{background:transparent}
-.quote-box{background:rgba(255,255,255,.98);border-radius:var(--r);box-shadow:var(--shadow);border:2px solid rgba(198,40,40,.22);display:grid;grid-template-columns:1fr;overflow:hidden}
+.quote-box{background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-radius:var(--r);box-shadow:var(--shadow);border:2px solid rgba(198,40,40,.22);display:grid;grid-template-columns:1fr;overflow:hidden}
 .q-form{padding:20px}
 .q-sum{background:linear-gradient(135deg, #8E1919 0%, var(--blue-dark) 100%);color:#fff;padding:20px;display:flex;flex-direction:column}
 .field{margin-bottom:16px}
@@ -468,6 +483,129 @@ footer p{margin-bottom:8px;color:#fff}
 </style>
 </head>
 <body>
+
+<!-- 全站固定聖誕背景（聖誕樹、聖誕老人雪橇、松枝花環、星空雪景） -->
+<div class="xmas-bg-scene" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0D2B52"/>
+        <stop offset="55%" stop-color="#3B6E9C"/>
+        <stop offset="100%" stop-color="#D8E8F5"/>
+      </linearGradient>
+      <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFFDE7" stop-opacity="0.95"/>
+        <stop offset="45%" stop-color="#FFE082" stop-opacity="0.35"/>
+        <stop offset="100%" stop-color="#FFE082" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <!-- 夜空漸層底色 -->
+    <rect width="1440" height="900" fill="url(#skyGrad)"/>
+
+    <!-- 滿月光暈 -->
+    <circle cx="1120" cy="180" r="170" fill="url(#moonGlow)"/>
+    <circle cx="1120" cy="180" r="56" fill="#FFF9C4"/>
+
+    <!-- 點點星光 -->
+    <g fill="#FFFDE7">
+      <circle cx="180" cy="110" r="3"/><circle cx="320" cy="80" r="2.2"/><circle cx="490" cy="140" r="3.5"/>
+      <circle cx="670" cy="95" r="2.5"/><circle cx="840" cy="130" r="3"/><circle cx="960" cy="75" r="2.2"/>
+      <circle cx="1290" cy="115" r="3"/><circle cx="240" cy="240" r="2"/><circle cx="750" cy="210" r="2.8"/>
+      <polygon points="410,65 413,73 421,73 415,78 417,86 410,81 403,86 405,78 399,73 407,73" fill="#FFD54F"/>
+      <polygon points="920,165 923,173 931,173 925,178 927,186 920,181 913,186 915,178 909,173 917,173" fill="#FFD54F"/>
+    </g>
+
+    <!-- 頂部聖誕松枝與彩球燈串 -->
+    <path d="M0,0 Q360,75 720,25 Q1080,75 1440,0 L1440,35 Q1080,105 720,50 Q360,105 0,35 Z" fill="#1B5E20"/>
+    <g>
+      <circle cx="160" cy="68" r="10" fill="#D32F2F"/><circle cx="340" cy="84" r="9" fill="#FFD54F"/>
+      <circle cx="530" cy="66" r="10" fill="#D32F2F"/><circle cx="720" cy="52" r="11" fill="#FFD54F"/>
+      <circle cx="910" cy="66" r="10" fill="#D32F2F"/><circle cx="1100" cy="84" r="9" fill="#FFD54F"/>
+      <circle cx="1280" cy="68" r="10" fill="#D32F2F"/>
+    </g>
+
+    <!-- 空中飛馳的聖誕老人與馴鹿雪橇剪影 -->
+    <g transform="translate(760, 145) rotate(-7)">
+      <!-- 星塵軌跡 -->
+      <path d="M-210,45 Q-90,55 30,30" stroke="#FFE082" stroke-width="3" stroke-dasharray="6,6" fill="none"/>
+      <!-- 馴鹿 1 & 2 -->
+      <g fill="#4E342E">
+        <ellipse cx="220" cy="22" rx="22" ry="11"/>
+        <circle cx="240" cy="10" r="8"/>
+        <path d="M238,3 L234,-9 M242,3 L247,-9 M234,-4 L229,-7 M247,-4 L252,-7" stroke="#3E2723" stroke-width="2.2"/>
+        <circle cx="248" cy="10" r="3" fill="#E53935"/>
+        <path d="M206,31 L202,48 M216,32 L215,49 M228,31 L232,48 M235,30 L241,47" stroke="#4E342E" stroke-width="3"/>
+
+        <ellipse cx="145" cy="26" rx="22" ry="11"/>
+        <circle cx="165" cy="14" r="8"/>
+        <path d="M163,7 L159,-5 M167,7 L172,-5" stroke="#3E2723" stroke-width="2.2"/>
+        <path d="M131,35 L127,52 M141,36 L140,53 M153,35 L157,52 M160,34 L166,51" stroke="#4E342E" stroke-width="3"/>
+      </g>
+      <!-- 韁繩 -->
+      <path d="M85,26 L160,16 L236,12" stroke="#FFD54F" stroke-width="1.8" fill="none"/>
+      <!-- 禮物袋 -->
+      <circle cx="38" cy="18" r="18" fill="#8D6E63"/>
+      <rect x="28" y="2" width="12" height="12" fill="#2E7D32" transform="rotate(-12 28 2)"/>
+      <rect x="42" y="0" width="12" height="12" fill="#FFD54F" transform="rotate(15 42 0)"/>
+      <!-- 聖誕老人 -->
+      <circle cx="66" cy="14" r="13" fill="#D32F2F"/>
+      <circle cx="67" cy="0" r="8" fill="#FFCCBC"/>
+      <path d="M59,2 Q67,13 75,2 Z" fill="#FFFFFF"/>
+      <path d="M59,-4 L68,-17 L75,-4 Z" fill="#D32F2F"/>
+      <circle cx="68" cy="-18" r="3.5" fill="#FFFFFF"/>
+      <!-- 雪橇本體 -->
+      <path d="M15,24 L92,24 Q102,24 98,38 L22,38 Q12,38 15,24 Z" fill="#B71C1C"/>
+      <path d="M8,44 L106,44 Q118,44 120,34" stroke="#FFD54F" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- 遠景雪山丘陵 -->
+    <path d="M0,760 Q320,670 680,750 Q1060,660 1440,740 L1440,900 L0,900 Z" fill="#E3EFFA"/>
+    <path d="M0,805 Q450,730 920,800 Q1200,760 1440,795 L1440,900 L0,900 Z" fill="#FFFFFF"/>
+
+    <!-- 左側大聖誕樹與禮物盒 -->
+    <g transform="translate(135, 520)">
+      <rect x="-18" y="265" width="36" height="55" rx="4" fill="#5D4037"/>
+      <polygon points="0,120 -125,270 125,270" fill="#1B5E20"/>
+      <polygon points="0,65 -100,195 100,195" fill="#2E7D32"/>
+      <polygon points="0,15 -72,120 72,120" fill="#388E3C"/>
+      <!-- 樹頂金色大星星 -->
+      <polygon points="0,-16 6,-2 21,-2 9,7 14,21 0,12 -14,21 -9,7 -21,-2 -6,-2" fill="#FFD54F"/>
+      <!-- 聖誕彩球裝飾 -->
+      <circle cx="-35" cy="95" r="7" fill="#E53935"/><circle cx="30" cy="105" r="7" fill="#FFD54F"/>
+      <circle cx="-55" cy="165" r="8" fill="#FFD54F"/><circle cx="10" cy="155" r="8" fill="#E53935"/>
+      <circle cx="58" cy="175" r="8" fill="#4FC3F7"/><circle cx="-75" cy="235" r="9" fill="#E53935"/>
+      <circle cx="-15" cy="225" r="9" fill="#FFD54F"/><circle cx="45" cy="240" r="9" fill="#E53935"/>
+      <circle cx="82" cy="248" r="8" fill="#FFD54F"/>
+      <!-- 樹下禮物盒 -->
+      <rect x="-92" y="282" width="44" height="36" rx="4" fill="#D32F2F"/>
+      <rect x="-73" y="282" width="6" height="36" fill="#FFD54F"/>
+      <rect x="42" y="286" width="48" height="32" rx="4" fill="#1565C0"/>
+      <rect x="63" y="286" width="6" height="32" fill="#FFD54F"/>
+    </g>
+
+    <!-- 右側大聖誕樹與雪人 -->
+    <g transform="translate(1300, 540)">
+      <rect x="-16" y="245" width="32" height="50" rx="4" fill="#5D4037"/>
+      <polygon points="0,110 -110,250 110,250" fill="#1B5E20"/>
+      <polygon points="0,58 -88,180 88,180" fill="#2E7D32"/>
+      <polygon points="0,12 -64,112 64,112" fill="#388E3C"/>
+      <polygon points="0,-16 6,-2 21,-2 9,7 14,21 0,12 -14,21 -9,7 -21,-2 -6,-2" fill="#FFD54F"/>
+      <circle cx="-28" cy="88" r="6.5" fill="#FFD54F"/><circle cx="26" cy="96" r="6.5" fill="#E53935"/>
+      <circle cx="-48" cy="155" r="7.5" fill="#E53935"/><circle cx="42" cy="162" r="7.5" fill="#FFD54F"/>
+      <circle cx="-65" cy="220" r="8.5" fill="#4FC3F7"/><circle cx="0" cy="212" r="8.5" fill="#E53935"/>
+      <circle cx="62" cy="225" r="8.5" fill="#FFD54F"/>
+      <!-- 可愛小雪人 -->
+      <g transform="translate(-125, 225)">
+        <circle cx="0" cy="45" r="26" fill="#FFFFFF" stroke="#CFD8DC" stroke-width="2"/>
+        <circle cx="0" cy="10" r="18" fill="#FFFFFF" stroke="#CFD8DC" stroke-width="2"/>
+        <rect x="-15" y="23" width="30" height="7" rx="3" fill="#D32F2F"/>
+        <circle cx="-6" cy="6" r="2.2" fill="#263238"/><circle cx="6" cy="6" r="2.2" fill="#263238"/>
+        <polygon points="0,10 12,13 0,15" fill="#FF7043"/>
+      </g>
+    </g>
+  </svg>
+</div>
 
 <!-- 聖誕飄雪畫布 -->
 <canvas id="snowCanvas"></canvas>
@@ -969,7 +1107,7 @@ footer p{margin-bottom:8px;color:#fff}
 
   function draw() {
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
     ctx.shadowColor = 'rgba(15, 95, 166, 0.18)';
     ctx.shadowBlur = 4;
     ctx.beginPath();
