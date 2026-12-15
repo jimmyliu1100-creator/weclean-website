@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Weclean 專業清潔及冷氣清洗服務 | 冬季8折優惠 24小時服務</title>
-<meta name="description" content="Weclean 專業冷氣深層清洗冬日優惠、A/B計劃、家居清潔、除甲醛與床褥梳化清洗服務。24小時服務，港九新界18區全覆蓋，明碼實價。">
+<title>Weclean 專業清潔及冷氣清洗服務 | 聖誕冬日8折優惠 24小時服務</title>
+<meta name="description" content="Weclean 專業冷氣深層清洗聖誕冬日優惠、A/B計劃、家居清潔、除甲醛與床褥梳化清洗服務。24小時服務，港九新界18區全覆蓋，明碼實價。">
 <link rel="icon" href="assets/logo_icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,6 +18,9 @@
   --blue-softer:#F0F7FC;
   --green:#9CCB4A;
   --green-dark:#7BB32F;
+  --xmas-red:#C62828;
+  --xmas-red-dark:#9E1B1B;
+  --xmas-gold:#D4AF37;
   --ink:#16283D;
   --body:#3E5266;
   --muted:#6B8098;
@@ -35,7 +38,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   font-family:"Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;
   color:var(--body); line-height:1.7; 
-  background: linear-gradient(135deg, rgba(240,247,252,.92) 0%, rgba(244,251,240,.92) 50%, rgba(255,255,255,.94) 100%);
+  background: linear-gradient(135deg, rgba(240,247,252,.92) 0%, rgba(254,246,246,.92) 48%, rgba(244,251,240,.94) 100%);
   font-size:15px; overflow-x:hidden;
   position: relative;
 }
@@ -56,37 +59,69 @@ nav, header, div, section, footer {
   z-index: 1;
 }
 
+/* ============ 聖誕飄雪特效（不阻擋點擊） ============ */
+#snowCanvas{
+  position:fixed;
+  top:0;left:0;width:100%;height:100%;
+  pointer-events:none;
+  z-index:150;
+}
+
 img, video{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1140px,90vw);margin:0 auto}
 section{padding:50px 0}
 h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
 
+/* ============ 聖誕頂部節日橫幅 ============ */
+.xmas-ribbon{
+  position:fixed;top:0;left:0;right:0;z-index:210;
+  height:30px;
+  background:linear-gradient(90deg, var(--xmas-red-dark), var(--xmas-red), #1B5E20, var(--xmas-red));
+  background-size:200% 100%;
+  color:#fff;
+  font-size:11.5px;
+  font-weight:700;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  letter-spacing:.3px;
+  box-shadow:0 2px 6px rgba(198,40,40,.25);
+  padding:0 10px;
+  text-align:center;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
 /* ============ 導航 ============ */
 .nav{
-  position:fixed;top:0;left:0;right:0;z-index:200;
+  position:fixed;top:30px;left:0;right:0;z-index:200;
   background:rgba(255,255,255,.95);backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
+  border-bottom:2px solid rgba(198,40,40,.18);
 }
-.nav-in{display:flex;align-items:center;justify-content:space-between;height:70px;gap:8px}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:8px}
 
 .brand-logo{
-  display:flex;align-items:center;gap:10px;flex-shrink:0;
+  display:flex;align-items:center;gap:10px;flex-shrink:0;position:relative;
 }
 .brand-logo img{
   height: 42px;
   width: auto;
   object-fit: contain;
 }
+.brand-logo .xmas-hat-badge{
+  font-size:15px;
+  margin-left:-6px;
+  margin-top:-18px;
+}
 .brand-logo .brand-txt{
   display:flex;flex-direction:column;
 }
 .brand-logo .brand-txt b{font-size:15px;color:var(--blue);font-weight:900;line-height:1.2}
-.brand-logo .brand-txt span{font-size:10px;color:var(--muted);white-space:nowrap}
+.brand-logo .brand-txt span{font-size:10px;color:var(--xmas-red);font-weight:700;white-space:nowrap}
 
 .nav-links{display:flex;gap:12px;align-items:center}
 .nav-links a{font-size:13px;font-weight:500;color:var(--body);transition:.2s}
-.nav-links a:hover{color:var(--blue)}
+.nav-links a:hover{color:var(--xmas-red)}
 .nav-cta{display:flex;align-items:center;gap:4px;flex-shrink:0}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:4px;
@@ -94,13 +129,17 @@ h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
 }
 .btn-wa{background:var(--wa);color:#fff}
 .btn-primary{background:linear-gradient(135deg, var(--blue), var(--blue-light));color:#fff}
+.btn-xmas{background:linear-gradient(135deg, var(--xmas-red), #E53935);color:#fff;box-shadow:0 4px 12px rgba(198,40,40,.28)}
 .btn-fb{background:var(--fb);color:#fff}
 .btn-ig{background:radial-gradient(circle at 30% 107%, #fdf497 0%, #df3484 45%, #7624cb 90%);color:#fff}
 
 /* ============ HERO 區塊 ============ */
 .hero{
-  padding:110px 0 50px;
-  background:radial-gradient(1000px 500px at 90% 0%, rgba(156,203,74,.18), transparent 60%), radial-gradient(800px 400px at 10% 20%, rgba(27,124,201,.12), transparent 50%);
+  padding:132px 0 50px;
+  background:
+    radial-gradient(900px 450px at 92% 2%, rgba(198,40,40,.11), transparent 60%),
+    radial-gradient(800px 400px at 10% 25%, rgba(27,124,201,.12), transparent 55%),
+    radial-gradient(700px 400px at 50% 90%, rgba(156,203,74,.14), transparent 60%);
 }
 .hero-grid{display:grid;grid-template-columns:1fr;gap:30px;align-items:center}
 
@@ -108,13 +147,20 @@ h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
   display: flex;
   align-items: center;
   gap: 16px;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(10px);
-  border: 2px solid var(--blue-pale);
+  border: 2px solid rgba(198,40,40,.22);
   padding: 16px 20px;
   border-radius: 16px;
   box-shadow: var(--shadow);
   margin-bottom: 18px;
+  position: relative;
+}
+.hero-logo-card::after{
+  content:"🎄✨";
+  position:absolute;
+  top:10px;right:14px;
+  font-size:16px;
 }
 .hero-logo-card img{
   width: 85px;
@@ -135,26 +181,26 @@ h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
 }
 
 .badge-top{
-  display:inline-flex;gap:6px;align-items:center;background:#fff;border:1.5px solid var(--green);
-  padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;color:var(--blue-dark);margin-bottom:14px;
+  display:inline-flex;gap:6px;align-items:center;background:#fff;border:1.5px solid var(--xmas-red);
+  padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;color:var(--xmas-red-dark);margin-bottom:14px;
   box-shadow: var(--shadow-sm);
 }
-.pulse{width:7px;height:7px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 6px rgba(156,203,74,0)}100%{box-shadow:0 0 0 0 rgba(156,203,74,0)}}
+.pulse{width:7px;height:7px;background:var(--xmas-red);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 6px rgba(198,40,40,0)}100%{box-shadow:0 0 0 0 rgba(198,40,40,0)}}
 .hero h1{font-size:clamp(26px, 7vw, 42px);margin-bottom:14px}
-.hero h1 span{background:linear-gradient(135deg, var(--blue), var(--green-dark));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero h1 span{background:linear-gradient(135deg, var(--xmas-red), var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
 
 .highlight-price-tag {
   display: inline-block;
-  background: linear-gradient(135deg, #FFF8E7, #FFF3CD);
-  border: 1.5px solid #FFC107;
-  color: #B78103;
-  font-size: clamp(14px, 4vw, 18px);
+  background: linear-gradient(135deg, #FFF5F5, #FFF8E1);
+  border: 1.5px solid #E57373;
+  color: #B71C1C;
+  font-size: clamp(13.5px, 4vw, 17px);
   font-weight: 900;
-  padding: 6px 12px;
-  border-radius: 10px;
+  padding: 8px 14px;
+  border-radius: 12px;
   margin: 8px 0 14px 0;
-  box-shadow: 0 3px 10px rgba(255, 193, 7, 0.2);
+  box-shadow: 0 3px 12px rgba(198, 40, 40, 0.14);
 }
 
 .hero p{font-size:15px;margin-bottom:20px;color:var(--body)}
@@ -162,10 +208,18 @@ h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
 .hero-photo-wrapper {
   position: relative;
   padding: 6px;
-  background: linear-gradient(135deg, var(--blue-light), var(--green));
+  background: linear-gradient(135deg, var(--xmas-red), var(--xmas-gold), var(--green));
   border-radius: calc(var(--r) + 2px);
   box-shadow: var(--shadow);
   width: 100%;
+}
+.hero-photo-tag{
+  position:absolute;
+  top:14px;left:14px;z-index:5;
+  background:rgba(198,40,40,.92);color:#fff;
+  font-size:11.5px;font-weight:700;
+  padding:4px 10px;border-radius:999px;
+  box-shadow:0 2px 8px rgba(0,0,0,.2);
 }
 .hero-photo{
   border-radius: var(--r);
@@ -182,7 +236,7 @@ h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
   display: flex;
   align-items: center;
   gap: 10px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(8px);
   border: 1.5px solid var(--green);
   padding: 10px 14px;
@@ -214,31 +268,31 @@ h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
   font-size:12px;font-weight:700;color:#fff;box-shadow:var(--shadow-sm);
 }
 .social-btn.fb{background:var(--fb)}
-.social-btn.ig{background:radial-gradient(circle at 30% 107%, #fdf497 0%, #df3484 45%, #7624cb 90%)}
+.social-btn.ig{background:linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)}
 
 /* 核心保證條 */
-.core-features{background:linear-gradient(135deg, var(--blue-dark), var(--blue));color:#fff;padding:20px 0}
+.core-features{background:linear-gradient(135deg, #8E1919, var(--blue-dark));color:#fff;padding:20px 0;border-top:2px solid rgba(212,175,55,.45);border-bottom:2px solid rgba(212,175,55,.45)}
 .cf-grid{display:grid;grid-template-columns:1fr;gap:10px;text-align:center}
 .cf-item{display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px}
-.cf-item b{color:var(--green);font-size:15px}
+.cf-item b{color:#FFE082;font-size:15px}
 
 /* ============ 服務與計劃 ============ */
 .sec-head{text-align:center;max-width:600px;margin:0 auto 30px}
-.sec-tag{background:var(--blue-pale);color:var(--blue);padding:4px 12px;border-radius:999px;font-size:11px;font-weight:700;display:inline-block;margin-bottom:8px;border:1px solid var(--line)}
+.sec-tag{background:#FFEBEE;color:var(--xmas-red);padding:4px 12px;border-radius:999px;font-size:11px;font-weight:700;display:inline-block;margin-bottom:8px;border:1px solid #FFCDD2}
 .sec-head h2{font-size:clamp(22px, 5vw, 30px);margin-bottom:6px}
 .sec-head p{font-size:14px}
 
 .srv-grid{display:grid;grid-template-columns:1fr;gap:18px;align-items:start}
 .srv-card{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow-sm)}
-.srv-card.featured{border:2px solid var(--green);background:linear-gradient(180deg, #fff 0%, #f8fcf3 100%);}
+.srv-card.featured{border:2px solid rgba(198,40,40,.28);background:linear-gradient(180deg, #fff 0%, #fffafa 100%);}
 .srv-card h3{font-size:18px;margin-bottom:6px;color:var(--ink)}
 .srv-card p{font-size:13.5px;color:var(--muted);margin-bottom:12px}
 
 .winter-promo-badge {
   display: inline-block;
-  background: #E1F5FE;
-  color: #0277BD;
-  border: 1px solid #81D4FA;
+  background: #FFEBEE;
+  color: var(--xmas-red-dark);
+  border: 1px solid #EF9A9A;
   padding: 4px 10px;
   border-radius: 999px;
   font-size: 11.5px;
@@ -261,7 +315,7 @@ h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
 }
 .rate-table tr:last-child td{border-bottom:none}
 .rate-table tr:nth-child(even) td{background:#fafdff}
-.rate-now{font-weight:900;color:var(--blue-dark)}
+.rate-now{font-weight:900;color:var(--xmas-red-dark)}
 .rate-old{display:block;font-size:10.5px;color:#99aabb;text-decoration:line-through;font-weight:400}
 
 .sub-block{
@@ -286,7 +340,7 @@ h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
 .foot-note{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5}
 
 /* ============ 屋苑實拍紀錄 ============ */
-.works-sec{background:linear-gradient(180deg, rgba(234,244,252,.5) 0%, rgba(156,203,74,.08) 100%)}
+.works-sec{background:linear-gradient(180deg, rgba(234,244,252,.5) 0%, rgba(198,40,40,.05) 100%)}
 .works-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .work-card{background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
 .work-card img{width:100%;height:130px;object-fit:cover}
@@ -296,9 +350,9 @@ h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
 
 /* ============ 四合一綜合報價器 ============ */
 .quote-sec{background:transparent}
-.quote-box{background:rgba(255,255,255,.98);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line);display:grid;grid-template-columns:1fr;overflow:hidden}
+.quote-box{background:rgba(255,255,255,.98);border-radius:var(--r);box-shadow:var(--shadow);border:2px solid rgba(198,40,40,.22);display:grid;grid-template-columns:1fr;overflow:hidden}
 .q-form{padding:20px}
-.q-sum{background:linear-gradient(135deg, var(--blue-dark), var(--blue));color:#fff;padding:20px;display:flex;flex-direction:column}
+.q-sum{background:linear-gradient(135deg, #8E1919 0%, var(--blue-dark) 100%);color:#fff;padding:20px;display:flex;flex-direction:column}
 .field{margin-bottom:16px}
 .field label{display:block;font-weight:700;font-size:13.5px;margin-bottom:6px;color:var(--ink)}
 .field select{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:8px;font-size:14px;background:#fff}
@@ -323,7 +377,7 @@ h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
 .service-header-row input[type=checkbox] {
   width: 18px;
   height: 18px;
-  accent-color: var(--blue);
+  accent-color: var(--xmas-red);
   cursor: pointer;
 }
 .service-content-body {
@@ -338,9 +392,9 @@ h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
 
 .slider-container{background:#fff;padding:12px;border-radius:8px;border:1px solid var(--line);margin-bottom:10px}
 .slider-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:700;color:var(--blue);font-size:13px}
-.slider-header span#sliderVal{font-size:16px;color:var(--green-dark)}
+.slider-header span#sliderVal{font-size:16px;color:var(--xmas-red)}
 input[type=range]{width:100%;height:6px;border-radius:3px;background:var(--line);outline:none;-webkit-appearance:none}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--blue);cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--xmas-red);cursor:pointer}
 
 .addon-row{background:#fff;border:1px solid var(--line);padding:8px 10px;border-radius:8px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
 .addon-info b{font-size:12.5px;color:var(--ink);display:block}
@@ -350,14 +404,14 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
 
 .q-line{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:13.5px}
 .q-line.total{margin-top:auto;border-top:2px solid rgba(255,255,255,.3);border-bottom:none;padding-top:12px}
-.q-line.total b{font-size:22px;color:var(--green)}
+.q-line.total b{font-size:22px;color:#FFE082}
 
 .embed-note {
   margin-top: 12px;
   font-size: 10.5px;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.78);
   line-height: 1.4;
-  border-top: 1px dashed rgba(255, 255, 255, 0.2);
+  border-top: 1px dashed rgba(255, 255, 255, 0.25);
   padding-top: 8px;
 }
 
@@ -390,10 +444,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
 }
 
 /* ============ 頁腳 ============ */
-footer{background:#0D2136;color:#9FB4C8;padding:30px 0 15px;font-size:12px;text-align:center}
+footer{background:linear-gradient(180deg, #1A1325 0%, #0D2136 100%);color:#9FB4C8;padding:30px 0 15px;font-size:12px;text-align:center;border-top:2px solid rgba(212,175,55,.4)}
 footer p{margin-bottom:8px;color:#fff}
 .footer-socials{display:flex;justify-content:center;gap:10px;margin:12px 0}
-.footer-socials a{color:#fff;background:rgba(255,255,255,.1);padding:5px 10px;border-radius:6px;font-size:12px}
+.footer-socials a{color:#fff;background:rgba(255,255,255,.12);padding:5px 10px;border-radius:6px;font-size:12px}
 
 @media(min-width:900px){
   body{font-size:16px}
@@ -415,14 +469,23 @@ footer p{margin-bottom:8px;color:#fff}
 </head>
 <body>
 
+<!-- 聖誕飄雪畫布 -->
+<canvas id="snowCanvas"></canvas>
+
+<!-- 聖誕節日頂部橫幅 -->
+<div class="xmas-ribbon">
+  🎄 Merry Christmas! 聖誕洗冷氣大掃除特惠：Plan A $630起 ｜ Plan B $680起 ❄️
+</div>
+
 <!-- 導航 -->
 <nav class="nav">
   <div class="wrap nav-in">
     <div class="brand-logo">
       <img src="assets/logo.png" alt="Weclean 標誌">
+      <span class="xmas-hat-badge">🎅</span>
       <div class="brand-txt">
         <b>Weclean 專業清潔</b>
-        <span>24小時 · 港九新界</span>
+        <span>🎄 聖誕冬日 · 24小時服務</span>
       </div>
     </div>
     <div class="nav-links">
@@ -435,7 +498,7 @@ footer p{margin-bottom:8px;color:#fff}
       <a href="https://www.facebook.com/share/1HfaDK8Qh5/?mibextid=wwXIfr" target="_blank" rel="noopener" class="btn btn-fb">FB</a>
       <a href="https://www.instagram.com/wecleannnn?obrf=YXVreGRteTlvYTJj" target="_blank" rel="noopener" class="btn btn-ig">IG</a>
       <a href="tel:+85262572787" class="btn btn-primary">📞</a>
-      <a href="https://wa.me/85262572787?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2Weclean%E6%9C%8D%E5%8B%99" target="_blank" rel="noopener" class="btn btn-wa">WhatsApp</a>
+      <a href="https://wa.me/85262572787?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2Weclean%E8%81%96%E8%AA%95%E5%84%AA%E6%83%A0%E6%9C%8D%E5%8B%99" target="_blank" rel="noopener" class="btn btn-wa">WhatsApp</a>
     </div>
   </div>
 </nav>
@@ -448,15 +511,15 @@ footer p{margin-bottom:8px;color:#fff}
         <img src="assets/logo.png" alt="Weclean 專業清潔">
         <div class="h-txt">
           <h2>Weclean 專業冷氣及清潔團隊</h2>
-          <p>全港 18 區信賴首選 ｜ 明碼實價</p>
+          <p>全港 18 區信賴首選 ｜ 聖誕大掃除預約中</p>
         </div>
       </div>
 
-      <div class="badge-top"><span class="pulse"></span> 24小時服務 ｜ 港九新界 18區全覆蓋</div>
-      <h1>專業冷氣清洗與<br><span>全方位家居清潔服務</span></h1>
+      <div class="badge-top"><span class="pulse"></span> 🎄 聖誕節日照常營業 ｜ 24小時港九新界全覆蓋</div>
+      <h1>聖誕煥新家居清潔與<br><span>專業冷氣深層清洗</span></h1>
       
       <div>
-        <span class="highlight-price-tag">❄️ 【冬日限定特惠】Plan A 1部$630 / 2部$930 ｜ Plan B 1部$680 / 2部$1000！</span>
+        <span class="highlight-price-tag">🎅 【聖誕冬日限定】Plan A 1部$630 / 2部$930 ｜ Plan B 1部$680 / 2部$1,000！</span>
       </div>
 
       <div class="live-counter-badge">
@@ -467,7 +530,7 @@ footer p{margin-bottom:8px;color:#fff}
         </div>
       </div>
 
-      <p>提供冷氣 A/B 雙計劃深層清洗（現正推出冬日限定震撼優惠！）、家居清潔、除甲醛及床褥梳化清洗，隨時預約，即日上門。</p>
+      <p>聖誕派對前後及歲晚大掃除首選！提供冷氣 A/B 雙計劃深層清洗（現正推出聖誕冬日震撼優惠）、除甲醛及床褥梳化清洗，隨時預約，即日上門。</p>
       
       <div class="social-proof-bar">
         <a href="https://www.facebook.com/share/1HfaDK8Qh5/?mibextid=wwXIfr" target="_blank" rel="noopener" class="social-btn fb">👍 瀏覽 Facebook 專頁</a>
@@ -475,12 +538,13 @@ footer p{margin-bottom:8px;color:#fff}
       </div>
 
       <div class="hero-btns" style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
-        <a href="#quote" class="btn btn-primary" style="padding:10px 18px; font-size:13.5px;">⚡ 立即取得報價</a>
-        <a href="https://wa.me/85262572787?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2Weclean%E6%9C%8D%E5%8B%99" target="_blank" rel="noopener" class="btn btn-wa" style="padding:10px 18px; font-size:13.5px;">💬 WhatsApp 查詢</a>
+        <a href="#quote" class="btn btn-xmas" style="padding:10px 18px; font-size:13.5px;">🎁 立即計算聖誕優惠價</a>
+        <a href="https://wa.me/85262572787?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2Weclean%E8%81%96%E8%AA%95%E5%84%AA%E6%83%A0%E6%9C%8D%E5%8B%99" target="_blank" rel="noopener" class="btn btn-wa" style="padding:10px 18px; font-size:13.5px;">💬 WhatsApp 查詢</a>
       </div>
     </div>
     <div>
       <div class="hero-photo-wrapper">
+        <span class="hero-photo-tag">🎄 聖誕冬日專車出動</span>
         <div class="hero-photo">
           <video src="assets/company_van_moving.mp4" autoplay muted loop playsinline></video>
         </div>
@@ -492,7 +556,7 @@ footer p{margin-bottom:8px;color:#fff}
 <!-- 核心保證條 -->
 <div class="core-features">
   <div class="wrap cf-grid">
-    <div class="cf-item"><b>⏱️ 24小時服務</b> <span>全天候隨時預約，即日可約</span></div>
+    <div class="cf-item"><b>🎄 聖誕假日無休</b> <span>24小時全天候預約，即日可約</span></div>
     <div class="cf-item"><b>📍 港九新界</b> <span>18區全覆蓋，上門準時</span></div>
     <div class="cf-item"><b>🛡️ 無隱藏式收費</b> <span>明碼實價，$0小費保證</span></div>
   </div>
@@ -502,15 +566,15 @@ footer p{margin-bottom:8px;color:#fff}
 <section id="services">
   <div class="wrap">
     <div class="sec-head">
-      <span class="sec-tag">OUR SERVICES</span>
+      <span class="sec-tag">🎄 CHRISTMAS & WINTER SPECIAL</span>
       <h2>精選皇牌服務與明碼實價</h2>
-      <p>清晰透明的收費標準，滿足你對家居潔淨的所有需求</p>
+      <p>清晰透明的節日收費標準，為你打造潔淨溫馨的聖誕家居</p>
     </div>
     <div class="srv-grid">
 
       <!-- 1. 冷氣清洗價目表 -->
       <div class="srv-card featured">
-        <div class="winter-promo-badge">❄️ 冬季特惠：1–2部專屬價，3部起全面 8 折</div>
+        <div class="winter-promo-badge">🎅 聖誕冬日特惠：1–2部專屬價，3部起全面 8 折</div>
         <h3>❄️ 冷氣機深層清洗（A/B計劃）</h3>
         <p>全拆式高壓清洗，去除霉菌與異味。<b>A計劃</b>：清洗＋消毒；<b>B計劃</b>：清洗＋消毒＋銀離子防霉塗層（約1年）。</p>
 
@@ -570,9 +634,9 @@ footer p{margin-bottom:8px;color:#fff}
 
       <!-- 2. 除甲醛價目表 -->
       <div class="srv-card featured">
-        <div class="winter-promo-badge">✅ 施工前後雙重檢測 $0 全免</div>
+        <div class="winter-promo-badge">🎁 聖誕新居禮遇：施工前後雙重檢測 $0 全免</div>
         <h3>✨ 專業除甲醛服務</h3>
-        <p>日本進口 ECO-C 無光觸媒，溫和分解甲醛，裝修後及嬰幼兒家庭安心入屋。</p>
+        <p>日本進口 ECO-C 無光觸媒，溫和分解甲醛，聖誕新居入伙及嬰幼兒家庭安心首選。</p>
 
         <table class="rate-table">
           <thead>
@@ -619,7 +683,7 @@ footer p{margin-bottom:8px;color:#fff}
 
       <!-- 3. 床褥梳化 & 滅蟲價目表 -->
       <div class="srv-card featured">
-        <div class="winter-promo-badge">🛏️ 高溫蒸氣除蟎 ＋ 微米滅蟲</div>
+        <div class="winter-promo-badge">🛏️ 聖誕聚會煥新：高溫蒸氣除蟎 ＋ 微米滅蟲</div>
         <h3>🛏️ 床褥梳化清洗 & 滅蟲</h3>
         <p>高溫蒸氣及環保除蟎去污，深層清除塵蟎、霉菌及常見家居害蟲。</p>
 
@@ -703,9 +767,9 @@ footer p{margin-bottom:8px;color:#fff}
 <section id="quote" class="quote-sec">
   <div class="wrap">
     <div class="sec-head">
-      <span class="sec-tag">INSTANT QUOTE</span>
+      <span class="sec-tag">🎁 CHRISTMAS INSTANT QUOTE</span>
       <h2>四合一綜合即時報價器</h2>
-      <p>勾選您需要的服務項目並填寫數量，系統將自動為您計算冷氣冬季特惠價與總參考價</p>
+      <p>勾選您需要的服務項目並填寫數量，系統將自動為您計算聖誕冬日特惠價與總參考價</p>
     </div>
     <div class="quote-box">
       <div class="q-form">
@@ -714,14 +778,14 @@ footer p{margin-bottom:8px;color:#fff}
         <div class="service-section-box">
           <label class="service-header-row">
             <input type="checkbox" id="chk-ac" checked onchange="toggleService('ac')">
-            <span>❄️ 專業冷氣深層清洗 <span style="color:#e91e63; font-size:12px; font-weight:700; margin-left:6px;">(🔥 冬季限定特惠中)</span></span>
+            <span>❄️ 專業冷氣深層清洗 <span style="color:#C62828; font-size:12px; font-weight:700; margin-left:6px;">(🎅 聖誕冬日特惠中)</span></span>
           </label>
           <div id="body-ac" class="service-content-body show">
             <div class="field">
-              <label>選擇冷氣清洗計劃（主方案享冬日優惠）</label>
+              <label>選擇冷氣清洗計劃（主方案享聖誕冬日優惠）</label>
               <select id="planType">
-                <option value="planA">A計劃（深層清洗＋消毒）- 冬季特惠</option>
-                <option value="planB">B計劃（深層清洗＋銀離子防霉保約一年）- 冬季特惠</option>
+                <option value="planA">A計劃（深層清洗＋消毒）- 聖誕冬日特惠</option>
+                <option value="planB">B計劃（深層清洗＋銀離子防霉保約一年）- 聖誕冬日特惠</option>
               </select>
             </div>
             <div class="field">
@@ -828,18 +892,18 @@ footer p{margin-bottom:8px;color:#fff}
       </div>
 
       <div class="q-sum">
-        <h3>📋 綜合報價單</h3>
+        <h3>🎄 聖誕綜合報價單</h3>
         <div id="qLines" style="margin:16px 0"></div>
-        <div style="font-size:11.5px;opacity:.9;margin-bottom:10px;background:rgba(255,255,255,.12);padding:8px 10px;border-radius:6px;line-height:1.5">
-          ❄️ <b>冷氣 Plan A / B 冬季特惠價實施中</b><br>加配項目維持原價，所有服務均享 30 日售後無憂保障！
+        <div style="font-size:11.5px;opacity:.95;margin-bottom:10px;background:rgba(255,255,255,.14);padding:8px 10px;border-radius:6px;line-height:1.5">
+          🎅 <b>冷氣 Plan A / B 聖誕冬日特惠價實施中</b><br>加配項目維持原價，所有服務均享 30 日售後無憂保障！
         </div>
-        <div style="font-size:11.5px;opacity:.8;margin-bottom:10px">✨ 24小時服務 ｜ 港九新界 ｜ 無隱藏式收費</div>
+        <div style="font-size:11.5px;opacity:.85;margin-bottom:10px">✨ 24小時服務 ｜ 港九新界 ｜ 無隱藏式收費</div>
         
         <div class="embed-note">
           💡 <b>溫馨提示：</b>如屬特殊大型單位或隱閣施工，預約後會由專人與您最終確認細節。
         </div>
 
-        <a href="#" id="waBtn" target="_blank" rel="noopener" class="btn btn-wa" style="background:#fff;color:var(--wa);width:100%;text-align:center;justify-content:center;margin-top:12px;padding:12px;font-size:14px;">💬 立即 WhatsApp 預約</a>
+        <a href="#" id="waBtn" target="_blank" rel="noopener" class="btn btn-wa" style="background:#fff;color:var(--wa);width:100%;text-align:center;justify-content:center;margin-top:12px;padding:12px;font-size:14px;">💬 立即 WhatsApp 預約聖誕檔期</a>
       </div>
     </div>
   </div>
@@ -870,22 +934,74 @@ footer p{margin-bottom:8px;color:#fff}
 <!-- 頁腳 -->
 <footer>
   <div class="wrap">
-    <p><strong>Weclean 專業清潔及冷氣清洗服務</strong></p>
-    <p>24小時服務 ｜ 港九新界 18區全覆蓋 ｜ 無隱藏式收費</p>
+    <p><strong>🎄 Weclean 專業清潔及冷氣清洗服務 🎄</strong></p>
+    <p>聖誕節日無休 ｜ 24小時服務 ｜ 港九新界 18區全覆蓋 ｜ 無隱藏式收費</p>
     <div class="footer-socials">
       <a href="https://www.facebook.com/share/1HfaDK8Qh5/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>
       <a href="https://www.instagram.com/wecleannnn?obrf=YXVreGRteTlvYTJj" target="_blank" rel="noopener">Instagram</a>
     </div>
-    <p style="font-size:11px;opacity:.7;margin-top:10px">© 2026 Weclean. All Rights Reserved.</p>
+    <p style="font-size:11px;opacity:.7;margin-top:10px">© 2026 Weclean. Merry Christmas & All Rights Reserved.</p>
   </div>
 </footer>
 
 <script>
+// 輕柔聖誕飄雪效果
+(function initSnow() {
+  const canvas = document.getElementById('snowCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w = canvas.width = window.innerWidth;
+  let h = canvas.height = window.innerHeight;
+
+  window.addEventListener('resize', () => {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  });
+
+  const count = window.innerWidth < 768 ? 28 : 50;
+  const flakes = Array.from({ length: count }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: Math.random() * 2.6 + 1.2,
+    d: Math.random() * 0.7 + 0.35,
+    sway: Math.random() * Math.PI * 2
+  }));
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.shadowColor = 'rgba(15, 95, 166, 0.18)';
+    ctx.shadowBlur = 4;
+    ctx.beginPath();
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      ctx.moveTo(f.x, f.y);
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    }
+    ctx.fill();
+
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      f.y += f.d;
+      f.sway += 0.015;
+      f.x += Math.sin(f.sway) * 0.45;
+      if (f.y > h) {
+        f.y = -5;
+        f.x = Math.random() * w;
+      }
+      if (f.x > w) f.x = 0;
+      if (f.x < 0) f.x = w;
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
 // 計算基準日期起每天自動增加 5 位
 function getDailyTargetCount() {
   const baseCount = 15674;
   const dailyIncrease = 5;
-  const startDate = Date.UTC(2026, 11, 15); // 2026年12月15日 (月份從0開始計算，11代表12月)
+  const startDate = Date.UTC(2026, 11, 15); // 2026年12月15日
   const now = new Date();
   const todayUTC = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
   const elapsedDays = Math.max(0, Math.floor((todayUTC - startDate) / 86400000));
@@ -991,7 +1107,7 @@ document.querySelectorAll('input, select').forEach(el => {
 function update() {
   let total = 0;
   let html = '';
-  let msg = `你好，我想預約 Weclean 冬季優惠綜合服務：\n`;
+  let msg = `你好，我想預約 Weclean 聖誕冬日優惠綜合服務：\n`;
 
   const tunnel = parseInt(AREA.value) || 0;
   const areaName = tunnel > 0 ? '港島區（含隧道費 +$60）' : '九龍/新界/其他地區';
@@ -1009,8 +1125,8 @@ function update() {
     total += discountedBase;
 
     const planName = plan === 'planB' ? '冷氣B計劃（防霉）' : '冷氣A計劃';
-    html += `<div class="q-line"><span>❄️ ${planName} × ${qty}部 <span style="font-size:11px;color:#9CCB4A">(冬季特惠)</span></span><b>$${discountedBase} <s style="font-size:11px;color:rgba(255,255,255,.6)">$${originalBase}</s></b></div>`;
-    msg += `• 冷氣清洗：${planName} 冬季特惠 共 ${qty} 部 (折後 $${discountedBase}, 原價 $${originalBase})\n`;
+    html += `<div class="q-line"><span>❄️ ${planName} × ${qty}部 <span style="font-size:11px;color:#FFE082">(聖誕特惠)</span></span><b>$${discountedBase} <s style="font-size:11px;color:rgba(255,255,255,.6)">$${originalBase}</s></b></div>`;
+    msg += `• 冷氣清洗：${planName} 聖誕冬日特惠 共 ${qty} 部 (折後 $${discountedBase}, 原價 $${originalBase})\n`;
 
     // 加配項目（維持原價計算，不打折）
     const addons = [
@@ -1094,7 +1210,7 @@ function update() {
     } else {
       msg += `• 地區：${areaName}\n`;
     }
-    html += `<div class="q-line total"><span>綜合參考總價 (已含冬季優惠)</span><b>$${total}</b></div>`;
+    html += `<div class="q-line total"><span>綜合參考總價 (已含聖誕優惠)</span><b>$${total}</b></div>`;
     msg += `• 綜合參考總價：$${total}\n請幫手安排！`;
   }
 
