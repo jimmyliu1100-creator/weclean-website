@@ -214,7 +214,7 @@ h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
   font-size:12px;font-weight:700;color:#fff;box-shadow:var(--shadow-sm);
 }
 .social-btn.fb{background:var(--fb)}
-.social-btn.ig{background:linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)}
+.social-btn.ig{background:radial-gradient(circle at 30% 107%, #fdf497 0%, #df3484 45%, #7624cb 90%)}
 
 /* 核心保證條 */
 .core-features{background:linear-gradient(135deg, var(--blue-dark), var(--blue));color:#fff;padding:20px 0}
@@ -263,7 +263,6 @@ h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
 .rate-table tr:nth-child(even) td{background:#fafdff}
 .rate-now{font-weight:900;color:var(--blue-dark)}
 .rate-old{display:block;font-size:10.5px;color:#99aabb;text-decoration:line-through;font-weight:400}
-.rate-tag{display:inline-block;background:#eef8e0;color:var(--green-dark);font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px;margin-left:3px}
 
 .sub-block{
   background:var(--blue-softer);border:1px solid var(--line);border-radius:10px;
@@ -461,7 +460,7 @@ footer p{margin-bottom:8px;color:#fff}
       </div>
 
       <div class="live-counter-badge">
-        <div class="num" id="counterNum">0</div>
+        <div class="num" id="counterNum">15,674</div>
         <div class="txt">
           已為香港家庭及商戶提供專業清潔
           <span>⭐ 累積信賴滿意實證</span>
@@ -882,8 +881,19 @@ footer p{margin-bottom:8px;color:#fff}
 </footer>
 
 <script>
+// 計算基準日期起每天自動增加 5 位
+function getDailyTargetCount() {
+  const baseCount = 15674;
+  const dailyIncrease = 5;
+  const startDate = Date.UTC(2026, 11, 15); // 2026年12月15日 (月份從0開始計算，11代表12月)
+  const now = new Date();
+  const todayUTC = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const elapsedDays = Math.max(0, Math.floor((todayUTC - startDate) / 86400000));
+  return baseCount + (elapsedDays * dailyIncrease);
+}
+
 function animateCounter() {
-  const target = 15674;
+  const target = getDailyTargetCount();
   const duration = 2000; 
   const stepTime = 30;
   const steps = duration / stepTime;
