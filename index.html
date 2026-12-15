@@ -2,15 +2,11 @@
 <html lang="zh-HK">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Weclean 專業清洗冷氣服務 | 全港九新界 上門洗冷氣・消毒・除甲醛・滅蟲</title>
-<meta name="description" content="Weclean 冷氣清洗公司，專門清洗分體式冷氣機，採用 Karcher 170°C 高溫蒸氣消毒及美國 Pursue 消毒液（EPA/FDA 雙重認證）。服務全港九新界，24小時預約，立即獲取免費報價。">
-<meta name="keywords" content="洗冷氣, 清洗冷氣, 冷氣消毒, 除甲醛, 滅蟲, 家居清潔, 床褥清洗, 地板打蠟, Weclean, 香港">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Weclean 專業清潔及冷氣清洗服務 | 冬季8折優惠 24小時服務</title>
+<meta name="description" content="Weclean 專業冷氣深層清洗冬日8折優惠、A/B計劃、家居清潔、除甲醛與床褥梳化清洗服務。24小時服務，港九新界18區全覆蓋，明碼實價。">
+<meta name="description" content="Weclean 專業冷氣深層清洗冬日優惠、A/B計劃、家居清潔、除甲醛與床褥梳化清洗服務。24小時服務，港九新界18區全覆蓋，明碼實價。">
 <link rel="icon" href="assets/logo_icon.png">
-<meta property="og:title" content="Weclean 專業清洗冷氣服務 | 全港九新界 24小時服務">
-<meta property="og:description" content="六年經驗 · 68位服務夥伴 · Karcher高溫蒸氣消毒 · EPA/FDA雙重認證消毒液">
-<meta property="og:image" content="assets/logo_full.png">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -20,7 +16,7 @@
   --blue-dark:#0A4780;
   --blue-light:#1B7CC9;
   --blue-pale:#EAF4FC;
-  --blue-softer:#F5FAFE;
+  --blue-softer:#F0F7FC;
   --green:#9CCB4A;
   --green-dark:#7BB32F;
   --ink:#16283D;
@@ -28,1134 +24,643 @@
   --muted:#6B8098;
   --line:#DCE8F3;
   --white:#fff;
-  --shadow-sm:0 2px 8px rgba(15,95,166,.07);
-  --shadow:0 8px 28px rgba(15,95,166,.11);
-  --shadow-lg:0 18px 50px rgba(15,95,166,.16);
-  --r-sm:10px; --r:16px; --r-lg:24px;
+  --shadow-sm:0 2px 8px rgba(15,95,166,.08);
+  --shadow:0 8px 28px rgba(15,95,166,.12);
+  --shadow-lg:0 20px 60px rgba(15,95,166,.18);
+  --r:16px; --r-lg:24px;
   --wa:#25D366;
+  --fb:#1877F2;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   font-family:"Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;
-  color:var(--body); line-height:1.75; background:var(--white);
-  font-size:16px; overflow-x:hidden;
+  color:var(--body); line-height:1.7; 
+  background: linear-gradient(135deg, rgba(240,247,252,.92) 0%, rgba(244,251,240,.92) 50%, rgba(255,255,255,.94) 100%);
+  font-size:15px; overflow-x:hidden;
+  position: relative;
 }
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(1200px,92vw);margin:0 auto}
-section{padding:88px 0}
-h1,h2,h3,h4{color:var(--ink);line-height:1.3;font-weight:900;letter-spacing:-.01em}
 
-/* ============ 頂部導航 ============ */
+/* 全站底印水印：客廳情景照 */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url('assets/livingroom_watermark.jpg') no-repeat center center;
+  background-size: cover;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+}
+nav, header, div, section, footer {
+  position: relative;
+  z-index: 1;
+}
+
+img, video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1140px,90vw);margin:0 auto}
+section{padding:50px 0}
+h1,h2,h3{color:var(--ink);line-height:1.25;font-weight:900}
+
+/* ============ 導航 ============ */
 .nav{
   position:fixed;top:0;left:0;right:0;z-index:200;
-  background:rgba(255,255,255,.92);backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);transition:box-shadow .3s;
+  background:rgba(255,255,255,.95);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
 }
-.nav.scrolled{box-shadow:var(--shadow-sm)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
-.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
-.brand img{height:46px;width:auto}
-.brand-txt b{display:block;font-size:19px;color:var(--blue);font-weight:900;letter-spacing:.02em;line-height:1.1}
-.brand-txt span{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.08em}
-.nav-links{display:flex;gap:24px;align-items:center}
-.nav-links a{font-size:14.5px;font-weight:500;color:var(--body);transition:.2s;position:relative}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:70px;gap:8px}
+
+.brand-logo{
+  display:flex;align-items:center;gap:10px;flex-shrink:0;
+}
+.brand-logo img{
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+}
+.brand-logo .brand-txt{
+  display:flex;flex-direction:column;
+}
+.brand-logo .brand-txt b{font-size:15px;color:var(--blue);font-weight:900;line-height:1.2}
+.brand-logo .brand-txt span{font-size:10px;color:var(--muted);white-space:nowrap}
+
+.nav-links{display:flex;gap:12px;align-items:center}
+.nav-links a{font-size:13px;font-weight:500;color:var(--body);transition:.2s}
 .nav-links a:hover{color:var(--blue)}
-.nav-cta{display:flex;align-items:center;gap:10px}
-.nav-social{display:flex;align-items:center;gap:8px;margin-right:4px}
-.nav-social a{
-  width:36px;height:36px;border-radius:50%;background:var(--blue-pale);color:var(--blue);
-  display:grid;place-items:center;transition:.25s;
-}
-.nav-social a:hover{background:var(--blue);color:#fff;transform:translateY(-2px)}
-.nav-social svg{width:18px;height:18px;fill:currentColor}
+.nav-cta{display:flex;align-items:center;gap:4px;flex-shrink:0}
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:12px 22px;border-radius:999px;font-weight:700;font-size:14.5px;
-  border:none;cursor:pointer;transition:.25s;white-space:nowrap;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  padding:6px 10px;border-radius:999px;font-weight:700;font-size:12px;border:none;cursor:pointer;transition:.2s;white-space:nowrap;
 }
-.btn-wa{background:var(--wa);color:#fff;box-shadow:0 6px 18px rgba(37,211,102,.3)}
-.btn-wa:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(37,211,102,.42)}
-.btn-primary{background:var(--blue);color:#fff;box-shadow:0 6px 18px rgba(15,95,166,.26)}
-.btn-primary:hover{background:var(--blue-dark);transform:translateY(-2px)}
-.btn-ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
-.btn-ghost:hover{background:var(--blue);color:#fff}
-.btn-lg{padding:16px 32px;font-size:16.5px}
-.btn-block{width:100%}
-.nav-toggle{display:none;background:none;border:none;font-size:26px;color:var(--ink);cursor:pointer;padding:6px}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-primary{background:linear-gradient(135deg, var(--blue), var(--blue-light));color:#fff}
+.btn-fb{background:var(--fb);color:#fff}
+.btn-ig{background:radial-gradient(circle at 30% 107%, #fdf497 0%, #df3484 45%, #7624cb 90%);color:#fff}
 
-/* ============ HERO ============ */
+/* ============ HERO 區塊 ============ */
 .hero{
-  position:relative;padding:150px 0 96px;overflow:hidden;
-  background:
-    radial-gradient(1100px 560px at 88% -8%, rgba(156,203,74,.16), transparent 62%),
-    radial-gradient(900px 620px at 4% 12%, rgba(27,124,201,.15), transparent 60%),
-    linear-gradient(180deg,var(--blue-softer) 0%,#fff 100%);
+  padding:110px 0 50px;
+  background:radial-gradient(1000px 500px at 90% 0%, rgba(156,203,74,.18), transparent 60%), radial-gradient(800px 400px at 10% 20%, rgba(27,124,201,.12), transparent 50%);
 }
-.hero::before{
-  content:"";position:absolute;inset:0;opacity:.5;
-  background-image:radial-gradient(circle at 1px 1px, rgba(15,95,166,.11) 1px, transparent 0);
-  background-size:26px 26px;mask-image:linear-gradient(180deg,#000,transparent 70%);
-  pointer-events:none;
-}
-.hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:60px;align-items:center}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:9px;background:#fff;
-  border:1px solid var(--line);color:var(--blue);padding:7px 16px;border-radius:999px;
-  font-size:13px;font-weight:700;box-shadow:var(--shadow-sm);margin-bottom:22px;
-}
-.pulse{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 0 0 rgba(156,203,74,.6);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(156,203,74,0)}100%{box-shadow:0 0 0 0 rgba(156,203,74,0)}}
-.hero h1{font-size:clamp(30px,4.4vw,50px);margin-bottom:18px}
-.hero h1 .hl{
-  background:linear-gradient(120deg,var(--blue),var(--blue-light) 55%,var(--green-dark));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.hero-promo-strip{
-  display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;
-  background:#FFFBEB;border:1.5px solid #F3C64F;color:#7A5200;
-  padding:8px 16px;border-radius:12px;font-size:14px;font-weight:700;
-  margin-bottom:18px;
-}
-.hero-client-counter{
-  display:inline-flex;align-items:center;gap:12px;
-  background:#fff;border:1.5px solid var(--line);border-radius:var(--r);
-  padding:12px 18px;margin-bottom:22px;box-shadow:var(--shadow-sm);
-}
-.hero-client-counter b{font-size:26px;font-weight:900;color:var(--green-dark);line-height:1.1}
-.hero-client-counter span{display:block;font-size:13.5px;color:var(--ink);font-weight:700}
-.hero-client-counter small{display:block;font-size:12px;color:var(--muted)}
-.hero-lead{font-size:17px;max-width:560px;margin-bottom:28px;color:var(--body)}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px}
-.hero-badges{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:580px}
-.hbadge{background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);padding:14px 10px;text-align:center;box-shadow:var(--shadow-sm)}
-.hbadge b{display:block;font-size:22px;color:var(--blue);font-weight:900;line-height:1.2}
-.hbadge span{font-size:12px;color:var(--muted)}
-.hero-visual{position:relative}
-.hero-photo{border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-lg);position:relative}
-.hero-photo img{width:100%;height:420px;object-fit:cover}
-.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,71,128,.42))}
-.float-card{
-  position:absolute;background:#fff;border-radius:var(--r);padding:16px 20px;
-  box-shadow:var(--shadow-lg);border:1px solid var(--line);z-index:2;
-}
-.float-card.fc-1{left:-26px;bottom:44px;display:flex;align-items:center;gap:13px}
-.float-card.fc-2{right:-14px;top:26px;text-align:center}
-.fc-ico{width:42px;height:42px;border-radius:12px;background:var(--blue-pale);display:grid;place-items:center;font-size:21px;flex-shrink:0}
-.float-card b{display:block;font-size:15px;color:var(--ink);line-height:1.3}
-.float-card span{font-size:12.5px;color:var(--muted)}
-.fc-score{font-size:30px;font-weight:900;color:var(--green-dark);line-height:1}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:30px;align-items:center}
 
-/* ============ 信任條 ============ */
-.trust{background:var(--blue);color:#fff;padding:30px 0;position:relative;overflow:hidden}
-.trust::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.05)}
-.trust-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;position:relative;z-index:1}
-.trust-item{text-align:center}
-.trust-item b{display:block;font-size:26px;font-weight:900;color:var(--green);line-height:1.15}
-.trust-item span{font-size:13.5px;opacity:.92}
-
-/* ============ 服務卡片及 A/B 計劃清晰報價 ============ */
-.sec-head{text-align:center;max-width:720px;margin:0 auto 52px}
-.sec-tag{
-  display:inline-block;background:var(--blue-pale);color:var(--blue);
-  padding:6px 16px;border-radius:999px;font-size:12.5px;font-weight:700;
-  letter-spacing:.06em;margin-bottom:14px;
+.hero-logo-card{
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 2px solid var(--blue-pale);
+  padding: 16px 20px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
 }
-.sec-head h2{font-size:clamp(25px,3.4vw,37px);margin-bottom:14px}
-.sec-head p{font-size:16.5px;color:var(--muted)}
-
-.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px}
-.svc{
-  background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);
-  padding:34px 30px;transition:.3s;position:relative;overflow:hidden;
+.hero-logo-card img{
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
-.svc::before{
-  content:"";position:absolute;top:0;left:0;right:0;height:4px;
-  background:linear-gradient(90deg,var(--blue),var(--green));transform:scaleX(0);transform-origin:left;transition:.35s;
+.hero-logo-card .h-txt h2{
+  font-size: 19px;
+  color: var(--blue-dark);
+  font-weight: 900;
+  margin-bottom: 3px;
 }
-.svc:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:transparent}
-.svc:hover::before{transform:scaleX(1)}
-.svc-ico{
-  width:56px;height:56px;border-radius:16px;background:var(--blue-pale);
-  display:grid;place-items:center;font-size:27px;margin-bottom:20px;
-}
-.svc h3{font-size:21px;margin-bottom:12px}
-.svc>p{font-size:15px;color:var(--muted);margin-bottom:18px}
-.svc ul{list-style:none;display:flex;flex-direction:column;gap:9px}
-.svc li{font-size:14.5px;display:flex;gap:10px;align-items:flex-start}
-.svc li::before{content:"✓";color:var(--green-dark);font-weight:900;flex-shrink:0;margin-top:1px}
-.svc-tagline{
-  display:inline-block;background:var(--green);color:#fff;padding:3px 12px;border-radius:999px;
-  font-size:11.5px;font-weight:700;margin-bottom:14px;letter-spacing:.03em;
-}
-.svc-feats{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
-.svc-feats span{
-  font-size:12px;background:var(--blue-softer);border:1px solid var(--line);
-  color:var(--blue);padding:4px 11px;border-radius:999px;font-weight:500;
+.hero-logo-card .h-txt p{
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 0;
 }
 
-.ac-plan-wrap{
-  max-width:860px;margin:48px auto 0;background:#fff;
-  border:2px solid var(--green);border-radius:var(--r-lg);padding:32px 26px;
-  box-shadow:var(--shadow);
+.badge-top{
+  display:inline-flex;gap:6px;align-items:center;background:#fff;border:1.5px solid var(--green);
+  padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;color:var(--blue-dark);margin-bottom:14px;
+  box-shadow: var(--shadow-sm);
 }
-.ac-promo-pill{
-  display:inline-flex;align-items:center;gap:8px;
-  background:var(--blue-pale);border:1.5px dashed var(--blue-light);color:var(--blue-dark);
-  padding:8px 16px;border-radius:999px;font-size:14px;font-weight:700;
-  margin-bottom:14px;
-}
-.ac-plan-title{font-size:24px;font-weight:900;color:var(--ink);margin-bottom:6px}
-.ac-plan-desc{font-size:15px;color:var(--body);margin-bottom:22px}
-.ac-plans-grid{
-  display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-bottom:18px;
-}
-.plan-card{
-  background:var(--blue-softer);border:1px solid var(--line);border-radius:var(--r);padding:20px;
-}
-.plan-card.featured{
-  background:#F2FAEA;border:1.5px solid #8CC63F;
-}
-.plan-head{
-  display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
-  padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid rgba(22,40,61,.1);
-}
-.plan-head h4{font-size:17.5px;font-weight:900;color:var(--ink);margin:0}
-.plan-head p{font-size:13px;color:var(--muted);margin:3px 0 0}
-.plan-tag{
-  background:var(--blue);color:#fff;font-size:11.5px;font-weight:700;
-  padding:3px 10px;border-radius:999px;white-space:nowrap;
-}
-.plan-card.featured .plan-tag{background:#6BA323}
-.price-rows{display:flex;flex-direction:column;gap:8px}
-.price-row{
-  display:flex;justify-content:space-between;align-items:center;
-  background:#fff;padding:9px 13px;border-radius:10px;
-  border:1px solid #E3EEF8;font-size:14.5px;
-}
-.price-row .qty{font-weight:700;color:var(--ink)}
-.price-row .price-box{text-align:right}
-.price-row .now{font-weight:900;color:var(--blue);font-size:16px}
-.plan-card.featured .price-row .now{color:#5A8F18}
-.price-row .orig{font-size:12px;color:#8A9BB0;text-decoration:line-through;margin-right:6px}
-.price-row .disc{
-  display:inline-block;background:var(--blue-pale);color:var(--blue);
-  font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;margin-left:6px;
-}
-.plan-remark{
-  font-size:13px;color:var(--muted);background:#F8FAFC;
-  padding:12px 16px;border-radius:12px;line-height:1.65;
+.pulse{width:7px;height:7px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 6px rgba(156,203,74,0)}100%{box-shadow:0 0 0 0 rgba(156,203,74,0)}}
+.hero h1{font-size:clamp(26px, 7vw, 42px);margin-bottom:14px}
+.hero h1 span{background:linear-gradient(135deg, var(--blue), var(--green-dark));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+
+.highlight-price-tag {
+  display: inline-block;
+  background: linear-gradient(135deg, #FFF8E7, #FFF3CD);
+  border: 1.5px solid #FFC107;
+  color: #B78103;
+  font-size: clamp(14px, 4vw, 18px);
+  font-weight: 900;
+  padding: 6px 12px;
+  border-radius: 10px;
+  margin: 8px 0 14px 0;
+  box-shadow: 0 3px 10px rgba(255, 193, 7, 0.2);
 }
 
-/* ============ 報價計算器 ============ */
-.quote-sec{background:linear-gradient(180deg,var(--blue-softer),#fff)}
-.winter-banner{
-  display:flex;align-items:center;gap:14px;max-width:680px;margin:0 auto 32px;
-  padding:16px 24px;border-radius:var(--r);background:linear-gradient(135deg,#e8f4ff,#f0f9ff);
-  border:2px solid var(--blue-light);
-}
-.winter-banner .wb-icon{font-size:32px;line-height:1;flex-shrink:0}
-.winter-banner .wb-txt b{display:block;font-size:16px;color:var(--blue-dark);font-weight:800}
-.winter-banner .wb-txt span{font-size:13.5px;color:var(--ink)}
-.winter-banner .wb-txt strong{color:var(--blue);font-size:18px}
-.winter-banner.hidden{display:none}
-.quote-box{
-  background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow-lg);
-  border:1px solid var(--line);overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr;
-}
-.q-form{padding:40px 38px}
-.q-form h3{font-size:23px;margin-bottom:6px}
-.q-form .hint{font-size:14px;color:var(--muted);margin-bottom:28px}
-.field{margin-bottom:22px}
-.field label{display:block;font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:9px}
-.field label i{color:var(--green-dark);font-style:normal}
-.chips{display:flex;flex-wrap:wrap;gap:9px}
-.chip{
-  padding:9px 17px;border:1.5px solid var(--line);border-radius:999px;background:#fff;
-  font-size:14px;font-weight:500;color:var(--body);cursor:pointer;transition:.2s;user-select:none;
-}
-.chip:hover{border-color:var(--blue-light);color:var(--blue)}
-.chip.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
-.field select,.field input{
-  width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:var(--r-sm);
-  font-size:15px;font-family:inherit;color:var(--ink);background:#fff;transition:.2s;
-}
-.field select:focus,.field input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(15,95,166,.1)}
-.field select:disabled{background:#f1f5f9;color:var(--muted);cursor:not-allowed}
-.q-summary{background:var(--blue);color:#fff;padding:40px 38px;display:flex;flex-direction:column}
-.q-summary h3{color:#fff;font-size:21px;margin-bottom:22px}
-.q-line{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:15px}
-.q-line span:first-child{opacity:.9}
-.q-line b{font-size:17px;font-weight:700}
-.q-line.total{margin-top:8px;border-bottom:none;border-top:2px solid rgba(255,255,255,.28);padding-top:18px}
-.q-line.total span{font-size:17px;font-weight:700;opacity:1}
-.q-line.total b{font-size:31px;color:var(--green);font-weight:900}
-.q-note{font-size:12.5px;opacity:.78;margin-top:14px;line-height:1.6}
-.q-actions{margin-top:auto;padding-top:26px;display:flex;flex-direction:column;gap:11px}
-.q-actions .btn-wa{background:#fff;color:var(--wa);box-shadow:none}
-.q-actions .btn-wa:hover{background:var(--green);color:#fff}
-.q-actions .btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.42);width:100%}
-.q-actions .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.1)}
-.q-price-empty{opacity:.85;font-size:14.5px;text-align:center;padding:28px 12px;background:rgba(255,255,255,.08);border-radius:var(--r-sm);margin-bottom:12px}
+.hero p{font-size:15px;margin-bottom:20px;color:var(--body)}
 
-/* ============ 流程 ============ */
-.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:22px;position:relative}
-.flow::before{
-  content:"";position:absolute;left:9%;right:9%;top:34px;height:2px;
-  background:linear-gradient(90deg,var(--blue),var(--green));opacity:.28;z-index:0;
+.hero-photo-wrapper {
+  position: relative;
+  padding: 6px;
+  background: linear-gradient(135deg, var(--blue-light), var(--green));
+  border-radius: calc(var(--r) + 2px);
+  box-shadow: var(--shadow);
+  width: 100%;
 }
-.flow-step{position:relative;z-index:1;text-align:center}
-.flow-num{
-  width:68px;height:68px;border-radius:50%;background:#fff;border:3px solid var(--blue);
-  display:grid;place-items:center;margin:0 auto 18px;font-size:22px;font-weight:900;color:var(--blue);
-  box-shadow:var(--shadow-sm);
+.hero-photo{
+  border-radius: var(--r);
+  overflow: hidden;
+  background: #fff;
 }
-.flow-step h4{font-size:17px;margin-bottom:9px}
-.flow-step p{font-size:14px;color:var(--muted);padding:0 6px}
-
-/* ============ 技術優勢 ============ */
-.tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
-.tech{background:var(--blue-softer);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;transition:.3s}
-.tech:hover{background:#fff;box-shadow:var(--shadow);transform:translateY(-4px)}
-.tech-flag{font-size:32px;margin-bottom:14px;display:block}
-.tech h4{font-size:18.5px;margin-bottom:10px}
-.tech p{font-size:14.5px;color:var(--muted)}
-.tech .cert{
-  display:inline-block;margin-top:13px;background:var(--green);color:#fff;
-  padding:4px 13px;border-radius:999px;font-size:11.5px;font-weight:700;
+.hero-photo video{
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
-/* ============ 屋苑作品 ============ */
-.works-sec{background:var(--blue-softer)}
-.works-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
-.work{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-sm);background:#fff;border:1px solid var(--line);transition:.3s}
-.work:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
-.work img{width:100%;height:212px;object-fit:cover}
-.work-info{padding:17px 20px}
-.work-info b{display:block;font-size:16.5px;color:var(--ink);margin-bottom:4px}
-.work-info span{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
-.work-info .pill{
-  display:inline-block;background:var(--blue-pale);color:var(--blue);
-  padding:3px 11px;border-radius:999px;font-size:11.5px;font-weight:700;margin-bottom:8px;
+.live-counter-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid var(--green);
+  padding: 10px 14px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 14px;
+}
+.live-counter-badge .num {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--green-dark);
+}
+.live-counter-badge .txt {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.live-counter-badge .txt span {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--blue);
 }
 
-/* ============ 屋苑現場宣傳 ============ */
-.promo-wall{margin-top:56px;padding-top:52px;border-top:1px solid var(--line)}
-.promo-intro{max-width:760px;margin:0 auto 38px;text-align:center}
-.promo-intro h3{font-size:clamp(22px,2.8vw,29px);margin-bottom:12px}
-.promo-intro p{font-size:15.5px;color:var(--muted);margin-bottom:22px}
-.promo-cities{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.promo-cities span{
-  background:#fff;border:1px solid var(--line);color:var(--blue);
-  padding:6px 15px;border-radius:999px;font-size:13.5px;font-weight:500;
+.social-proof-bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.social-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+  font-size:12px;font-weight:700;color:#fff;box-shadow:var(--shadow-sm);
 }
-.promo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.promo-card{
-  margin:0;border-radius:var(--r);overflow:hidden;background:#fff;
-  border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:.3s;
-}
-.promo-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
-.promo-card img{width:100%;height:auto;display:block}
-.promo-card figcaption{padding:14px 18px}
-.promo-card b{display:block;font-size:15.5px;color:var(--ink);line-height:1.35}
-.promo-card span{font-size:12.5px;color:var(--muted)}
+.social-btn.fb{background:var(--fb)}
+.social-btn.ig{background:radial-gradient(circle at 30% 107%, #fdf497 0%, #df3484 45%, #7624cb 90%)}
 
-/* ============ 數據 ============ */
-.stats{background:var(--blue);color:#fff;padding:66px 0;position:relative;overflow:hidden}
-.stats::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 300px at 15% 20%,rgba(156,203,74,.15),transparent 65%)}
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;position:relative;z-index:1}
-.stat{text-align:center}
-.stat b{display:block;font-size:44px;font-weight:900;color:var(--green);line-height:1.1;letter-spacing:-.02em}
-.stat span{font-size:14.5px;opacity:.92}
+/* 核心保證條 */
+.core-features{background:linear-gradient(135deg, var(--blue-dark), var(--blue));color:#fff;padding:20px 0}
+.cf-grid{display:grid;grid-template-columns:1fr;gap:10px;text-align:center}
+.cf-item{display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px}
+.cf-item b{color:var(--green);font-size:15px}
 
-/* ============ 評價 ============ */
-.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-.rev{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px 28px;box-shadow:var(--shadow-sm);position:relative}
-.rev::before{content:"”";position:absolute;top:12px;right:24px;font-size:70px;color:var(--blue-pale);font-family:Georgia,serif;line-height:1}
-.stars{color:#F5A623;font-size:17px;letter-spacing:2px;margin-bottom:13px}
-.rev p{font-size:15px;line-height:1.85;margin-bottom:18px;position:relative;z-index:1}
-.rev-author{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:16px}
-.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--green));display:grid;place-items:center;color:#fff;font-weight:900;font-size:16px;flex-shrink:0}
-.rev-author b{display:block;font-size:14.5px;color:var(--ink);line-height:1.3}
-.rev-author span{font-size:12.5px;color:var(--muted)}
+/* ============ 服務與計劃 ============ */
+.sec-head{text-align:center;max-width:600px;margin:0 auto 30px}
+.sec-tag{background:var(--blue-pale);color:var(--blue);padding:4px 12px;border-radius:999px;font-size:11px;font-weight:700;display:inline-block;margin-bottom:8px;border:1px solid var(--line)}
+.sec-head h2{font-size:clamp(22px, 5vw, 30px);margin-bottom:6px}
+.sec-head p{font-size:14px}
 
-/* ============ FAQ ============ */
-.faq{max-width:840px;margin:0 auto}
-.faq-item{border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;overflow:hidden;background:#fff;transition:.25s}
-.faq-item.on{border-color:var(--blue);box-shadow:var(--shadow-sm)}
-.faq-q{
-  width:100%;background:none;border:none;padding:20px 24px;display:flex;justify-content:space-between;
-  align-items:center;gap:16px;font-size:16px;font-weight:700;color:var(--ink);
-  font-family:inherit;text-align:left;cursor:pointer;
-}
-.faq-q .pm{font-size:23px;color:var(--blue);font-weight:400;transition:.3s;flex-shrink:0}
-.faq-item.on .pm{transform:rotate(45deg)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
-.faq-a div{padding:0 24px 20px;font-size:15px;color:var(--body);line-height:1.8}
+.srv-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.srv-card{background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow-sm)}
+.srv-card.featured{border:2px solid var(--green);background:linear-gradient(180deg, #fff 0%, #f6fbf0 100%);}
+.srv-card h3{font-size:18px;margin-bottom:8px;color:var(--ink)}
+.srv-card p{font-size:14px;color:var(--muted);margin-bottom:12px}
+.price-list{background:var(--blue-softer);border-radius:10px;padding:12px;font-size:13px;margin-top:10px;border:1px solid var(--line);line-height:1.6}
+.price-list b{display:block;color:var(--blue-dark);margin-bottom:4px}
 
-/* ============ CTA / 聯絡 ============ */
-.cta{
-  background:linear-gradient(135deg,var(--blue-dark),var(--blue) 55%,var(--blue-light));
-  color:#fff;padding:82px 0;position:relative;overflow:hidden;text-align:center;
-}
-.cta::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 320px at 50% 0%,rgba(156,203,74,.2),transparent 62%)}
-.cta-in{position:relative;z-index:1}
-.cta h2{color:#fff;font-size:clamp(25px,3.4vw,38px);margin-bottom:14px}
-.cta p{font-size:17px;opacity:.93;max-width:600px;margin:0 auto 32px}
-.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.cta .btn-ghost{color:#fff;border-color:rgba(255,255,255,.55)}
-.cta .btn-ghost:hover{background:#fff;color:var(--blue)}
-.cta-info{margin-top:34px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.cta-info span{
-  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);
-  padding:8px 18px;border-radius:999px;font-size:13.5px;
+/* 冬季優惠專屬標籤 */
+.winter-promo-badge {
+  display: inline-block;
+  background: #E1F5FE;
+  color: #0288D1;
+  border: 1px dashed #0288D1;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 8px;
 }
 
-footer{background:#0D2136;color:#9FB4C8;padding:56px 0 26px;font-size:14px}
-.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;margin-bottom:38px}
-.foot-brand img{height:52px;margin-bottom:15px;background:#fff;padding:8px 14px;border-radius:8px;width:auto}
-.foot-brand p{font-size:13.5px;line-height:1.8;margin-bottom:14px}
-.foot-brand .social{display:flex;gap:10px}
-.foot-brand .social a{
-  width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.08);
-  display:grid;place-items:center;color:#fff;transition:.25s;
-}
-.foot-brand .social a:hover{background:var(--blue);transform:translateY(-2px)}
-.foot-brand .social svg{width:18px;height:18px;fill:currentColor}
-footer h5{color:#fff;font-size:15px;margin-bottom:16px;font-weight:700}
-.foot-links{list-style:none;display:flex;flex-direction:column;gap:10px}
-.foot-links a{font-size:13.5px;transition:.2s}
-.foot-links a:hover{color:var(--green);padding-left:4px}
-.foot-contact li{display:flex;gap:10px;font-size:13.5px;margin-bottom:12px;align-items:flex-start}
-.foot-contact .ic{color:var(--green);flex-shrink:0}
-.foot-bottom{
-  border-top:1px solid rgba(255,255,255,.1);padding-top:22px;display:flex;
-  justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;
-}
-.foot-bottom a:hover{color:var(--green)}
+/* ============ 屋苑實拍紀錄 ============ */
+.works-sec{background:linear-gradient(180deg, rgba(234,244,252,.5) 0%, rgba(156,203,74,.08) 100%)}
+.works-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.work-card{background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.work-card img{width:100%;height:130px;object-fit:cover}
+.work-info{padding:10px}
+.work-info b{display:block;font-size:13px;color:var(--ink);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.work-info span{font-size:11px;color:var(--muted)}
 
-/* ============ 浮動 WhatsApp ============ */
-.wa-float{
-  position:fixed;right:20px;bottom:20px;z-index:190;width:60px;height:60px;border-radius:50%;
-  background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.45);
-  transition:.3s;
-}
-.wa-float:hover{transform:scale(1.09)}
-.wa-float svg{width:31px;height:31px;fill:#fff}
+/* ============ 四合一綜合報價器 ============ */
+.quote-sec{background:transparent}
+.quote-box{background:rgba(255,255,258,.98);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line);display:grid;grid-template-columns:1fr;overflow:hidden}
+.quote-box{background:rgba(255,255,255,.98);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line);display:grid;grid-template-columns:1fr;overflow:hidden}
+.q-form{padding:20px}
+.q-sum{background:linear-gradient(135deg, var(--blue-dark), var(--blue));color:#fff;padding:20px;display:flex;flex-direction:column}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:13.5px;margin-bottom:6px;color:var(--ink)}
+.field select{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:8px;font-size:14px;background:#fff}
 
-/* ============ 響應式 ============ */
-@media(max-width:1024px){
-  .hero-grid{grid-template-columns:1fr;gap:44px}
-  .hero-visual{max-width:560px;margin:0 auto}
-  .quote-box{grid-template-columns:1fr}
-  .trust-grid{grid-template-columns:repeat(3,1fr);gap:20px}
-  .stats-grid{grid-template-columns:repeat(2,1fr);gap:26px}
-  .foot-grid{grid-template-columns:1fr 1fr;gap:32px}
-  .nav-links{
-    position:absolute;top:74px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
-    flex-direction:column;align-items:stretch;padding:14px 0;gap:0;box-shadow:var(--shadow);
-    max-height:0;overflow:hidden;transition:max-height .35s;
-  }
-  .nav-links.open{max-height:460px}
-  .nav-links a{padding:13px 4vw;border-bottom:1px solid var(--blue-softer)}
-  .nav-toggle{display:block}
-  .nav-cta .btn-primary{display:none}
-  .flow::before{display:none}
+/* 服務區塊摺疊卡片 */
+.service-section-box {
+  background: var(--blue-softer);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
 }
-@media(max-width:680px){
-  .ac-plans-grid{grid-template-columns:1fr}
-  .ac-plan-wrap{padding:22px 16px}
+.service-header-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
 }
-@media(max-width:640px){
-  section{padding:62px 0}
-  .hero{padding:126px 0 70px}
-  .hero h1{font-size:28px}
-  .hero-lead{font-size:16px}
-  .hero-badges{grid-template-columns:repeat(2,1fr);max-width:100%}
-  .trust-grid{grid-template-columns:repeat(2,1fr)}
-  .hero-photo img{height:270px}
-  .float-card.fc-1{left:12px;bottom:14px;padding:12px 15px}
-  .float-card.fc-2{right:10px;top:12px;padding:12px 16px}
-  .q-form,.q-summary{padding:30px 24px}
-  .q-line.total b{font-size:26px}
-  .foot-grid{grid-template-columns:1fr}
-  .btn-lg{padding:14px 26px;font-size:15.5px}
-  .wa-float{width:54px;height:54px;right:16px;bottom:16px}
-  .nav-social{display:none}
+.service-header-row input[type=checkbox] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.service-content-body {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  display: none;
+}
+.service-content-body.show {
+  display: block;
+}
+
+.slider-container{background:#fff;padding:12px;border-radius:8px;border:1px solid var(--line);margin-bottom:10px}
+.slider-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:700;color:var(--blue);font-size:13px}
+.slider-header span#sliderVal{font-size:16px;color:var(--green-dark)}
+input[type=range]{width:100%;height:6px;border-radius:3px;background:var(--line);outline:none;-webkit-appearance:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--blue);cursor:pointer}
+
+.addon-row{background:#fff;border:1px solid var(--line);padding:8px 10px;border-radius:8px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.addon-info b{font-size:12.5px;color:var(--ink);display:block}
+.addon-info span{font-size:11px;color:var(--muted)}
+.addon-qty-box{display:flex;align-items:center;gap:6px}
+.addon-qty-box input[type=number]{width:44px;padding:3px;border:1px solid var(--line);border-radius:6px;text-align:center;font-weight:700;font-size:13px}
+
+.q-line{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:13.5px}
+.q-line.total{margin-top:auto;border-top:2px solid rgba(255,255,255,.3);border-bottom:none;padding-top:12px}
+.q-line.total b{font-size:22px;color:var(--green)}
+
+.embed-note {
+  margin-top: 12px;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.4;
+  border-top: 1px dashed rgba(255, 255, 255, 0.2);
+  padding-top: 8px;
+}
+
+/* ============ 客戶真實好評區塊 ============ */
+.reviews-sec {
+  background: rgba(255, 255, 255, 0.85);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 50px 0;
+}
+.reviews-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 24px;
+}
+.review-card {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  padding: 8px;
+}
+.review-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  display: block;
+}
+
+/* ============ 頁腳 ============ */
+footer{background:#0D2136;color:#9FB4C8;padding:30px 0 15px;font-size:12px;text-align:center}
+footer p{margin-bottom:8px;color:#fff}
+.footer-socials{display:flex;justify-content:center;gap:10px;margin:12px 0}
+.footer-socials a{color:#fff;background:rgba(255,255,255,.1);padding:5px 10px;border-radius:6px;font-size:12px}
+
+@media(min-width:900px){
+  body{font-size:16px}
+  .wrap{width:min(1200px,92vw)}
+  section{padding:80px 0}
+  .nav-in{height:74px}
+  .hero-grid{grid-template-columns:1.1fr .9fr;gap:50px}
+  .cf-grid{grid-template-columns:repeat(3,1fr);text-align:center}
+  .cf-item{display:block}
+  .srv-grid{grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px}
+  .works-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .work-card img{height:220px}
+  .quote-box{grid-template-columns:1.2fr 0.8fr}
+  .q-form{padding:36px}
+  .q-sum{padding:36px}
+  .reviews-grid{grid-template-columns:repeat(3,1fr);gap:20px}
 }
 </style>
-</head>
-<body>
-
-<!-- 導航 -->
-<nav class="nav" id="nav">
-  <div class="wrap nav-in">
-    <a href="#top" class="brand">
-      <img src="assets/logo_full.png" alt="Weclean 專業清洗冷氣服務">
-      <div class="brand-txt">
-        <b>WeClean</b>
-        <span>全港九新界 · 24小時</span>
-      </div>
-    </a>
-    <div class="nav-links" id="navLinks">
-      <a href="#services">服務項目</a>
-      <a href="#quote">即時報價</a>
-      <a href="#process">服務流程</a>
-      <a href="#tech">技術優勢</a>
-      <a href="#works">屋苑紀錄</a>
-      <a href="#faq">常見問題</a>
-    </div>
-    <div class="nav-cta">
-      <div class="nav-social">
-        <a href="https://www.facebook.com/share/1GbJR6wmiv/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Weclean Facebook 專頁">
-          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-        </a>
-        <a href="https://www.instagram.com/wecleannnn" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Weclean Instagram">
-          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-        </a>
-      </div>
-      <a href="tel:+85262572787" class="btn btn-primary">6257 2787</a>
-      <a href="https://wa.me/85262572787?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%20Weclean%20%E6%B4%97%E5%86%B7%E6%B0%A3%E5%8F%8A%E5%AE%B6%E5%B1%85%E6%B8%85%E6%BD%94%E6%9C%8D%E5%8B%99%E5%A0%B1%E5%83%B9%EF%BC%8C%E8%AB%8B%E5%95%8F%E5%B9%BE%E6%99%82%E6%96%B9%E4%BE%BF%E5%AE%89%E6%8E%92%E4%B8%8A%E9%96%80%EF%BC%9F" target="_blank" rel="noopener noreferrer" class="btn btn-wa">WhatsApp</a>
-      <button class="nav-toggle" id="navToggle" aria-label="選單">☰</button>
+@@ -399,39 +397,39 @@
+      <a href="https://www.facebook.com/share/1HfaDK8Qh5/?mibextid=wwXIfr" target="_blank" rel="noopener" class="btn btn-fb">FB</a>
+      <a href="https://www.instagram.com/wecleannnn?obrf=YXVreGRteTlvYTJj" target="_blank" rel="noopener" class="btn btn-ig">IG</a>
+      <a href="tel:+85262572787" class="btn btn-primary">📞</a>
+      <a href="https://wa.me/85262572787?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2Weclean%E6%9C%8D%E5%8B%99" target="_blank" rel="noopener" class="btn btn-wa">WhatsApp</a>
     </div>
   </div>
 </nav>
 
 <!-- HERO -->
-<header class="hero" id="top">
+<header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow"><span class="pulse"></span>24小時全港九新界上門服務</div>
-      <h1>專業清洗分體式冷氣機<br><span class="hl">蒸氣消毒・除甲醛・滅蟲</span></h1>
-      <div class="hero-promo-strip">冬日限定特惠：Plan A 1部 $630 / 2部 $930，Plan B 1部 $680 / 2部 $1,000</div>
-      <div class="hero-client-counter">
-        <b id="servedCount">15,674</b>
-        <div>
-          <span>已為香港家庭及商戶提供專業清潔</span>
-          <small>累積信賴滿意實證（每日自動更新）</small>
+      <div class="hero-logo-card">
+        <img src="assets/logo.png" alt="Weclean 專業清潔">
+        <div class="h-txt">
+          <h2>Weclean 專業冷氣及清潔團隊</h2>
+          <p>全港 18 區信賴首選 ｜ 明碼實價</p>
         </div>
       </div>
-      <p class="hero-lead">家居・商業・塗層消毒清潔服務，提供品質、潔淨、舒適環境。Weclean 成立六年，68 位技術夥伴遍佈全港九新界。採用 Karcher 170°C 高溫蒸氣消毒，配合美國 Pursue 消毒液（EPA 及 FDA 雙重認證），有效清除 99% 細菌，獲數萬客戶好評推薦。</p>
-      <div class="hero-cta">
-        <a href="#quote" class="btn btn-primary btn-lg">立即獲取免費報價</a>
-        <a href="https://wa.me/85262572787?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%20Weclean%20%E6%B4%97%E5%86%B7%E6%B0%A3%E5%8F%8A%E5%AE%B6%E5%B1%85%E6%B8%85%E6%BD%94%E6%9C%8D%E5%8B%99%E5%A0%B1%E5%83%B9%EF%BC%8C%E8%AB%8B%E5%95%8F%E5%B9%BE%E6%99%82%E6%96%B9%E4%BE%BF%E5%AE%89%E6%8E%92%E4%B8%8A%E9%96%80%EF%BC%9F" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-lg">WhatsApp 查詢</a>
+
+      <div class="badge-top"><span class="pulse"></span> 24小時服務 ｜ 港九新界 18區全覆蓋</div>
+      <h1>專業冷氣清洗與<br><span>全方位家居清潔服務</span></h1>
+
+      <div>
+        <span class="highlight-price-tag">❄️ 【冬日限定優惠】冷氣清洗 A/B 計劃享 8 折！(加配項目維持原價)</span>
+        <span class="highlight-price-tag">❄️ 【冬日限定特惠】Plan A 1部$630 / 2部$930 ｜ Plan B 1部$680 / 2部$1000！</span>
       </div>
-      <div class="hero-badges">
-        <div class="hbadge"><b>6</b><span>年品牌實力</span></div>
-        <div class="hbadge"><b>68</b><span>位技術夥伴</span></div>
-        <div class="hbadge"><b>99%</b><span>細菌清除率</span></div>
-        <div class="hbadge"><b>數萬</b><span>客戶好評推薦</span></div>
+
+      <div class="live-counter-badge">
+        <div class="num" id="counterNum">0</div>
+        <div class="txt">
+          已為香港家庭及商戶提供專業清潔
+          <span>⭐ 累積信賴滿意實證</span>
+        </div>
       </div>
+
+      <p>提供冷氣 A/B 雙計劃深層清洗（現正推出冬季 8 折優惠！）、家居清潔、除甲醛及床褥梳化清洗，隨時預約，即日上門。</p>
+      <p>提供冷氣 A/B 雙計劃深層清洗（現正推出冬日限定震撼優惠！）、家居清潔、除甲醛及床褥梳化清洗，隨時預約，即日上門。</p>
+
+      <div class="social-proof-bar">
+        <a href="https://www.facebook.com/share/1HfaDK8Qh5/?mibextid=wwXIfr" target="_blank" rel="noopener" class="social-btn fb">👍 瀏覽 Facebook 專頁</a>
+@@ -472,77 +470,77 @@
     </div>
-    <div class="hero-visual">
-      <div class="hero-photo">
-        <img src="assets/work_grandview.jpg" alt="Weclean 技師為屋苑住戶專業清洗分體式冷氣機">
-      </div>
-      <div class="float-card fc-1">
-        <div class="fc-ico">🛡️</div>
-        <div>
-          <b>EPA / FDA 雙重認證</b>
-          <span>美國 Pursue 消毒液</span>
-        </div>
-      </div>
-      <div class="float-card fc-2">
-        <div class="fc-score">4.9★</div>
-        <span style="font-size:12px;color:var(--muted)">客戶滿意度</span>
-      </div>
-    </div>
-  </div>
-</header>
-
-<!-- 信任條 -->
-<div class="trust">
-  <div class="wrap trust-grid">
-    <div class="trust-item"><b>全港九新界</b><span>18區全覆蓋上門</span></div>
-    <div class="trust-item"><b>24小時</b><span>隨時預約・即日可約</span></div>
-    <div class="trust-item"><b>170°C</b><span>Karcher 高溫蒸氣消毒</span></div>
-    <div class="trust-item"><b>$0</b><span>小費・無隱藏收費</span></div>
-    <div class="trust-item"><b>數萬</b><span>客戶好評推薦</span></div>
-  </div>
-</div>
-
-<!-- 服務項目 -->
-<section id="services">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-tag">OUR SERVICES</span>
-      <h2>全港九新界 一站式家居清潔服務</h2>
-      <p>從冷氣深層清洗到全屋除甲醛、滅蟲、床褥清潔，Weclean 一間公司全部搞掂</p>
-    </div>
-    <div class="svc-grid">
-
-      <article class="svc">
-        <div class="svc-ico">❄️</div>
-        <span class="svc-tagline">招牌服務</span>
-        <h3>分體式冷氣機清洗</h3>
-        <p>全拆式深層清洗，徹底解決冷氣異味、吹風唔涼、耗電高等問題</p>
-        <ul>
-          <li>簡單檢查，評估機身狀況</li>
-          <li>拆除面板與隔塵網</li>
-          <li>保護電子零件，防水防污</li>
-          <li>使用專用清潔劑徹底分解油污</li>
-          <li>高壓水槍清洗：外殼配件、蒸發器、豬籠扇、出風口、水盤、通去水喉</li>
-          <li>最後抹乾重裝所有組件</li>
-          <li>進行運行測試，確認製冷正常</li>
-          <li>清理現場，並提供保養建議</li>
-        </ul>
-        <div class="svc-feats"><span>通喉</span><span>去水盤</span><span>消毒</span><span>一個月保養</span></div>
-      </article>
-
-      <article class="svc">
-        <div class="svc-ico">🏠</div>
-        <h3>家居清潔</h3>
-        <p>全屋深層清潔，除塵除污死角，針對廚房、廁所等高油污位置重點處理</p>
-        <ul>
-          <li>全屋除塵、地板清潔</li>
-          <li>廚房油污及廁所消毒</li>
-          <li>入伙前 / 裝修後全面清潔</li>
-          <li>沙發、床褥、地毯吸塵處理</li>
-          <li>玻璃門窗內外清潔</li>
-        </ul>
-      </article>
-
-      <article class="svc">
-        <div class="svc-ico">🌿</div>
-        <h3>除甲醛服務</h3>
-        <p>針對新裝修、入伙、舊屋翻新後的甲醛及 VOC 污染物，釋放清新空氣</p>
-        <ul>
-          <li>光觸媒技術分解甲醛</li>
-          <li>針對廚房、睡房、衣櫃等高濃度區域</li>
-          <li>適用於有長者、嬰兒、寵物家庭</li>
-          <li>完成後提供濃度檢測建議</li>
-        </ul>
-      </article>
-
-      <article class="svc">
-        <div class="svc-ico">🐜</div>
-        <h3>家居殺蟲服務</h3>
-        <p>採用微米級分子噴霧，藥劑可深入縫隙與蟲巢，極速滅蟲兼備長效預防</p>
-        <ul>
-          <li>殺除及預防：曱甴、烏蠅、螞蟻、跳蝨、白蟻、木蝨、潮蟲</li>
-          <li>適用範圍：廚房、洗手間、客廳、睡房、下水道、床褥、寵物床、車內、花卉、衣櫃</li>
-          <li>無色無味，人寵安心</li>
-          <li>蟲卵雙殺，兼備長效預防</li>
-        </ul>
-        <div class="svc-feats"><span>微米分子噴霧</span><span>蟲卵雙殺</span><span>無色無味</span><span>長效預防</span></div>
-      </article>
-
-      <article class="svc">
-        <div class="svc-ico">🛋️</div>
-        <h3>清洗床褥 / 沙發</h3>
-        <p>採用 Karcher 170°C 高溫蒸氣消毒，有效殺除塵蟎及細菌</p>
-        <ul>
-          <li>高溫蒸氣深入纖維消毒</li>
-          <li>清除塵蟎、霉菌及異味</li>
-          <li>分解式抽取污漬，無需曬太陽</li>
-          <li>適用床褥、梳化、布藝座椅</li>
-        </ul>
-      </article>
-
-      <article class="svc">
-        <div class="svc-ico">✨</div>
-        <h3>地板打蠟</h3>
-        <p>為木地板、瓷磚地板打上保護蠟，恢復光澤並形成耐磨保護層</p>
-        <ul>
-          <li>深層清潔地板後再上蠟</li>
-          <li>填補細微刮痕，恢復原有光澤</li>
-          <li>形成防護膜，減少日後磨損</li>
-          <li>適用於木地板、磁磚、石材地面</li>
-        </ul>
-      </article>
-
-      <article class="svc">
-        <div class="svc-ico">🪟</div>
-        <h3>清洗玻璃</h3>
-        <p>高樓戶外、屋苑公用玻璃及家居窗戶專業清洗</p>
-        <ul>
-          <li>專業玻璃刮水工具，無水痕</li>
-          <li>窗框及窗槽同時清潔</li>
-          <li>針對高處作業配備安全裝備</li>
-          <li>商廈、寫字樓玻璃幕牆歡迎洽詢</li>
-        </ul>
-      </article>
-
-      <article class="svc">
-        <div class="svc-ico">🚚</div>
-        <h3>長效滅蟲預防計劃</h3>
-        <p>全面長效滅蟲預防計劃，專為香港潮濕天氣設計，適合全屋及車廂使用</p>
-        <ul>
-          <li>覆蓋全屋所有易滋生地點</li>
-          <li>車廂範圍同步處理</li>
-          <li>建立長效防護，降低復發機會</li>
-          <li>700 呎單位適用計劃</li>
-        </ul>
-      </article>
-
-    </div>
-
-    <!-- 冷氣機深層清洗 (A/B 計劃) 清晰報價卡 -->
-    <div class="ac-plan-wrap">
-      <div class="ac-promo-pill">冬季限定優惠：1部、2部專屬特惠價，其餘全面 8 折</div>
-      <h3 class="ac-plan-title">冷氣機深層清洗（A/B 計劃）</h3>
-      <p class="ac-plan-desc">全拆式高壓清洗，徹底去除霉菌與異味。冬季限時特惠中。</p>
-
-      <div class="ac-plans-grid">
-        <!-- A 計劃 -->
-        <div class="plan-card">
-          <div class="plan-head">
-            <div>
-              <h4>A 計劃</h4>
-              <p>深層清洗 ＋ 消毒</p>
-            </div>
-            <span class="plan-tag">冬季特惠價</span>
-          </div>
-          <div class="price-rows">
-            <div class="price-row"><span class="qty">1 部</span><span class="price-box"><span class="orig">原 $680</span><span class="now">$630</span></span></div>
-            <div class="price-row"><span class="qty">2 部</span><span class="price-box"><span class="orig">原 $1,080</span><span class="now">$930</span></span></div>
-            <div class="price-row"><span class="qty">3 部</span><span class="price-box"><span class="now">$1,000</span><span class="disc">8折</span></span></div>
-            <div class="price-row"><span class="qty">4 部</span><span class="price-box"><span class="now">$1,200</span><span class="disc">8折</span></span></div>
-            <div class="price-row"><span class="qty">5 部</span><span class="price-box"><span class="now">$1,400</span><span class="disc">8折</span></span></div>
-            <div class="price-row"><span class="qty">6 部</span><span class="price-box"><span class="now">$1,600</span><span class="disc">8折</span></span></div>
-            <div class="price-row"><span class="qty">7 部</span><span class="price-box"><span class="now">$1,800</span><span class="disc">8折</span></span></div>
-            <div class="price-row"><span class="qty">8 部</span><span class="price-box"><span class="now">$2,000</span><span class="disc">8折</span></span></div>
-          </div>
-        </div>
-
-        <!-- B 計劃 -->
-        <div class="plan-card featured">
-          <div class="plan-head">
-            <div>
-              <h4>B 計劃</h4>
-              <p>深層清洗 ＋ 消毒 ＋ 銀離子防霉塗層</p>
-            </div>
-            <span class="plan-tag">冬季特惠價</span>
-          </div>
-          <div class="price-rows">
-            <div class="price-row"><span class="qty">1 部</span><span class="price-box"><span class="orig">原 $730</span><span class="now">$680</span></span></div>
-            <div class="price-row"><span class="qty">2 部</span><span class="price-box"><span class="orig">原 $1,200</span><span class="now">$1,000</span></span></div>
-            <div class="price-row"><span class="qty">3 部</span><span class="price-box"><span class="now">$1,200</span><span class="disc">8折</span></span></div>
-            <div class="price-row"><span class="qty">4 部</span><span class="price-box"><span class="now">$1,480</span><span class="disc">8折</span></span></div>
-            <div class="price-row"><span class="qty">5 部</span><span class="price-box"><span class="now">$1,640</span><span class="disc">8折</span></span></div>
-            <div class="price-row"><span class="qty">6 部</span><span class="price-box"><span class="now">$1,840</span><span class="disc">8折</span></span></div>
-            <div class="price-row"><span class="qty">7 部</span><span class="price-box"><span class="now">$2,040</span><span class="disc">8折</span></span></div>
-            <div class="price-row"><span class="qty">8 部</span><span class="price-box"><span class="now">$2,240</span><span class="disc">8折</span></span></div>
-          </div>
+    <div class="srv-grid">
+      <div class="srv-card featured">
+        <div class="winter-promo-badge">❄️ 冬季限定：A/B計劃主方案全面 8 折！</div>
+        <div class="winter-promo-badge">❄️ 冬季限定優惠：1部、2部專屬特惠價，其餘全面 8 折！</div>
+        <h3>❄️ 冷氣機深層清洗（A/B計劃）</h3>
+        <p>全拆式高壓清洗，徹底去除霉菌與異味。冬季限時特惠中！</p>
+        <div class="price-list">
+          <b>A計劃（深層清洗＋消毒）👉 冬季 8 折優惠：</b>
+          1部 $544 (原$680) ｜ 2部 $864 (原$1,080) ｜ 3部 $1,000 (原$1,250) ｜ 4部 $1,200 (原$1,500) ｜ 5部 $1,400 (原$1,750) ｜ 6部 $1,600 (原$2,000) ｜ 7部 $1,800 (原$2,250) ｜ 8部 $2,000 (原$2,500)<br><br>
+          <b>B計劃（深層清洗＋消毒＋銀離子防霉塗層）👉 冬季 8 折優惠：</b>
+          1部 $584 (原$730) ｜ 2部 $960 (原$1,200) ｜ 3部 $1,200 (原$1,500) ｜ 4部 $1,480 (原$1,850) ｜ 5部 $1,640 (原$2,050) ｜ 6部 $1,840 (原$2,300) ｜ 7部 $2,040 (原$2,550) ｜ 8部 $2,240 (原$2,800)<br><br>
+          <b>A計劃（深層清洗＋消毒）👉 冬季特惠價：</b>
+          1部 **$630** (原$680) ｜ 2部 **$930** (原$1,080) ｜ 3部 **$1,000** (8折) ｜ 4部 **$1,200** (8折) ｜ 5部 **$1,400** (8折) ｜ 6部 **$1,600** (8折) ｜ 7部 **$1,800** (8折) ｜ 8部 **$2,000** (8折)<br><br>
+          <b>B計劃（深層清洗＋消毒＋銀離子防霉塗層）👉 冬季特惠價：</b>
+          1部 **$680** (原$730) ｜ 2部 **$1,000** (原$1,200) ｜ 3部 **$1,200** (8折) ｜ 4部 **$1,480** (8折) ｜ 5部 **$1,640** (8折) ｜ 6部 **$1,840** (8折) ｜ 7部 **$2,040** (8折) ｜ 8部 **$2,240** (8折)<br><br>
+          <span style="font-size:11.5px;color:var(--muted)">*(註：優惠僅適用於 Plan A / Plan B 主方案，所有下方加配服務維持原價計費)*</span>
         </div>
       </div>
 
-      <div class="plan-remark">
-        註：優惠僅適用於 Plan A / Plan B 主方案，所有下方加配服務維持原價計費。
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 即時報價 -->
-<section class="quote-sec" id="quote">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-tag">INSTANT QUOTE</span>
-      <h2>即時報價 30 秒搞掂</h2>
-      <p>選擇服務項目，我們立即為你計算參考價錢，並直接跳轉 WhatsApp 完成預約</p>
-    </div>
-    <div class="winter-banner" id="winterBanner">
-      <span class="wb-icon">❄️</span>
-      <div class="wb-txt">
-        <b>冬季季節優惠（11月 - 2月）</b>
-        <span>全單即享 <strong>9折</strong> 優惠！冷氣清洗、滅蟲、除甲醛全部適用</span>
-      </div>
-    </div>
-    <div class="quote-box">
-      <div class="q-form">
-        <h3>快速報價</h3>
-        <p class="hint">即時計算參考價錢，最終價以師傅上門檢查後報價為準</p>
-
-        <div class="field">
-          <label>冷氣機數量 <i>（如只選其他服務可選 0 部）</i></label>
-          <div class="chips" id="acChips">
-            <div class="chip" data-v="0">0 部</div>
-            <div class="chip on" data-v="1">1 部</div>
-            <div class="chip" data-v="2">2 部</div>
-            <div class="chip" data-v="3">3 部</div>
-            <div class="chip" data-v="4">4 部</div>
-            <div class="chip" data-v="5">5 部+</div>
-          </div>
-        </div>
-
-        <div class="field">
-          <label>冷氣機類型</label>
-          <select id="acType">
-            <option value="750">分體式（掛牆）冷氣機 — $750 起/部</option>
-            <option value="650">窗口式冷氣機 — $650 起/部</option>
-            <option value="1000">天花式冷氣機 — $1,000 起/部</option>
-            <option value="1300">風喉式冷氣機 — $1,300 起/部</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label>其他 / 附加服務 <i>（可多選）</i></label>
-          <div class="chips" id="addChips">
-            <div class="chip" data-v="600">家居清潔</div>
-            <div class="chip" data-v="1200">除甲醛服務</div>
-            <div class="chip" data-v="900">滅蟲服務</div>
-            <div class="chip" data-v="450">床褥 / 沙發清洗</div>
-            <div class="chip" data-v="700">地板打蠟</div>
-            <div class="chip" data-v="400">清洗玻璃</div>
-          </div>
-        </div>
-
-        <div class="field">
-          <label>所處地區</label>
-          <select id="area">
-            <option value="0">港島</option>
-            <option value="50" selected>九龍</option>
-            <option value="80">新界</option>
-            <option value="150">離島 / 偏遠地區</option>
-          </select>
+      <div class="srv-card featured">
+        <h3>✨ Weclean 專業除甲醛服務（全港震撼最低價）</h3>
+        <p>承諾全港最平！日本進口 ECO-C 無光觸媒，平民化收費，嬰幼兒安心入屋。</p>
+        <div class="price-list">
+          <b>💥 震撼破底價收費標準：</b>
+          • <b>300呎或以下 (最低消費)：</b> 標準 $600 ｜ 升級ECO-C $880<br>
+          • <b>301 - 500呎：</b> 標準 $880 ｜ 升級ECO-C $1,380<br>
+          • <b>501 - 700呎：</b> 標準 $1,280 ｜ 升級ECO-C $1,880<br>
+          • <b>701 - 900呎：</b> 標準 $1,680 ｜ 升級ECO-C $2,480<br>
+          • <b>1,100呎以上：</b> 標準 $1.8/呎 ｜ 升級ECO-C $2.8/呎<br><br>
+          <b>🎁 獨家殺手鐧優惠：</b><br>
+          ✅ <b>施工前後雙重檢測 $0 (全免)</b>（幫你慳回 $500 檢測費！）<br>
+          ✅ 偏遠區交通優惠（東涌/馬灣/元朗/錦田 +$200，愉景灣 +$300）
         </div>
       </div>
 
-      <div class="q-summary">
-        <h3>你的報價單</h3>
-        <div id="qLines"></div>
-        <div class="q-note">
-          費用已包括：通喉、去水盤、消毒、一個月保養<br>
-          全港九新界 18 區，24 小時預約服務 ｜ $0 小費，無隱藏收費
-        </div>
-        <div class="q-actions">
-          <a href="#" id="waBtn" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-lg btn-block">立即 WhatsApp 預約</a>
-          <a href="tel:+85262572787" class="btn btn-outline">直接致電 6257 2787</a>
+      <div class="srv-card featured">
+        <h3>🛏️ Weclean 床褥梳化深層清洗 & 滅蟲</h3>
+        <p>採用高溫蒸氣及環保除蟎去污技術，高效殺滅塵蟎、霉菌及微米級噴霧滅蟲，守護全家健康。</p>
+        <div class="price-list">
+          <b>🛏️ 專業床褥乾濕洗及除蟎：</b>
+          • 小童/BB床：$480起 ｜ 單人床：$680起<br>
+          • 雙人床：$820起 ｜ Queen：$950起 ｜ King：$1,100起<br><br>
+          <b>🛋️ 布藝梳化深層清潔：</b>
+          • 單座位：$450起 ｜ 兩座位：$680起<br>
+          • 三座位：$880起 ｜ L型/貴妃椅：$1,180起<br><br>
+          <b>🐜 家居滅蟲服務：</b>
+          • 高效微米級噴霧滅蟲（曱甴、木蝨等）及高溫蒸氣除蟎
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 服務流程 -->
-<section id="process">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-tag">HOW IT WORKS</span>
-      <h2>透明專業的標準服務流程</h2>
-      <p>每一部冷氣機都經過標準化 8 步流程，確保清潔到位、組件完好</p>
-    </div>
-    <div class="flow">
-      <div class="flow-step">
-        <div class="flow-num">1</div>
-        <h4>WhatsApp 預約</h4>
-        <p>傳訊息或致電，確認服務時間、地點及機器數量</p>
-      </div>
-      <div class="flow-step">
-        <div class="flow-num">2</div>
-        <h4>上門檢查</h4>
-        <p>技師到場評估機身狀況，確認清洗方案及最終報價</p>
-      </div>
-      <div class="flow-step">
-        <div class="flow-num">3</div>
-        <h4>拆機保護</h4>
-        <p>拆除面板與隔塵網，以膠膜完整保護電子零件及牆身</p>
-      </div>
-      <div class="flow-step">
-        <div class="flow-num">4</div>
-        <h4>高壓清洗</h4>
-        <p>專用清潔劑配合高壓水槍，逐個部件徹底清洗</p>
-      </div>
-      <div class="flow-step">
-        <div class="flow-num">5</div>
-        <h4>蒸氣消毒</h4>
-        <p>Karcher 170°C 高溫蒸氣消毒，清除 99% 細菌及黴菌</p>
-      </div>
-      <div class="flow-step">
-        <div class="flow-num">6</div>
-        <h4>抹乾重裝</h4>
-        <p>所有組件抹乾後重裝，現場回復整潔</p>
-      </div>
-      <div class="flow-step">
-        <div class="flow-num">7</div>
-        <h4>運行測試</h4>
-        <p>啟動測試，確認製冷正常、排水暢通</p>
-      </div>
-      <div class="flow-step">
-        <div class="flow-num">8</div>
-        <h4>保養建議</h4>
-        <p>清理現場並提供保養建議，附一個月保養</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 技術優勢 -->
-<section id="tech" style="background:var(--blue-softer)">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-tag">WHY WECLEAN</span>
-      <h2>不只是洗乾淨，更是消毒徹底</h2>
-      <p>採用歐美雙認證專業設備與耗材，守護全家人健康</p>
-    </div>
-    <div class="tech-grid">
-      <div class="tech">
-        <span class="tech-flag">🇩🇪</span>
-        <h4>Karcher 高溫蒸氣消毒</h4>
-        <p>採用德國 Karcher 170°C 高溫蒸氣技術，滲透每一道縫隙與濾網深處，高溫殺菌同時不傷機件。</p>
-        <span class="cert">有效清除 99% 細菌</span>
-      </div>
-      <div class="tech">
-        <span class="tech-flag">🇺🇸</span>
-        <h4>美國 Pursue 消毒液</h4>
-        <p>採用 BIOQUEST FORMULA™ 潔淨科技潔淨液，有效去除百種病菌，涵蓋抗真菌、防黴菌、殺滅病毒及流感病毒。</p>
-        <span class="cert">EPA 及 FDA 雙重認證</span>
-      </div>
-      <div class="tech">
-        <span class="tech-flag">👷</span>
-        <h4>68 位服務夥伴</h4>
-        <p>全港九新界 68 位受訓夥伴，統一標準流程與專業工具，無論邊區都提供一致服務質素。</p>
-        <span class="cert">六年品牌實力</span>
-      </div>
-      <div class="tech">
-        <span class="tech-flag">🛡️</span>
-        <h4>全拆式深度清洗</h4>
-        <p>不只洗表面，拆開隔塵網、蒸發器、豬籠扇、出風口、水盤逐一清洗，令冷氣真正由內到外煥然一新。</p>
-        <span class="cert">含通喉・去水盤</span>
-      </div>
-      <div class="tech">
-        <span class="tech-flag">🧧</span>
-        <h4>明碼實價</h4>
-        <p>所有服務收費透明，$0 小費，無隱藏收費。服務完成後附帶一個月保養，無憂使用。</p>
-        <span class="cert">含一個月保養</span>
-      </div>
-      <div class="tech">
-        <span class="tech-flag">⏱️</span>
-        <h4>24 小時全港可約</h4>
-        <p>24 小時接受預約，港島、九龍、新界 18 區全覆蓋，WhatsApp 一句即可即日安排師傅上門。</p>
-        <span class="cert">18 區全覆蓋</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 屋苑紀錄 -->
-<section class="works-sec" id="works">
+<!-- 屋苑服務實拍紀錄 -->
+<section id="works" class="works-sec">
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-tag">OUR WORK</span>
-      <h2>屋苑服務紀錄</h2>
-      <p>六年來走訪全港九新界各大屋苑，每一站都是實實在在的服務足跡</p>
+      <h2>各大屋苑實拍服務紀錄</h2>
+      <p>足跡遍佈全港各大屋苑，真實施工，信心保證</p>
     </div>
     <div class="works-grid">
-      <div class="work">
-        <img src="assets/work_summit.jpg" alt="Weclean 清洗嘉峯匯冷氣">
+      <div class="work-card">
+        <img src="assets/poster_zhongwan.jpg" alt="中環利源東街實拍">
         <div class="work-info">
-          <span class="pill">啟德</span>
-          <b>嘉峯匯</b>
-          <span>上門清洗分體式冷氣機</span>
+          <b>中環 · 利源東街</b>
+          <span>📍 專業清洗消毒冷氣</span>
         </div>
       </div>
-      <div class="work">
-        <img src="assets/work_malibu.jpg" alt="Weclean 服務日出康城">
+      <div class="work-card">
+        <img src="assets/poster_napa.jpg" alt="屯門 NAPA 實拍">
         <div class="work-info">
-          <span class="pill">將軍澳</span>
-          <b>日出康城 MALIBU</b>
-          <span>上門清洗分體式冷氣機</span>
+          <b>屯門 · 掃管笏 NAPA</b>
+          <span>📍 專業冷氣深層清洗</span>
         </div>
       </div>
-      <div class="work">
-        <img src="assets/work_centurial.jpg" alt="Weclean 服務東涌東環">
+      <div class="work-card">
+        <img src="assets/poster_malibu.jpg" alt="將軍澳 MALIBU 實拍">
         <div class="work-info">
-          <span class="pill">東涌</span>
-          <b>東環 CENTURIAL LINK</b>
-          <span>上門清洗分體式冷氣機</span>
-        </div>
-      </div>
-      <div class="work">
-        <img src="assets/work_grandview.jpg" alt="Weclean 服務馬鞍山迎海">
-        <div class="work-info">
-          <span class="pill">馬鞍山</span>
-          <b>迎海 GRANDVIEW</b>
-          <span>上門清洗分體式冷氣機</span>
-        </div>
-      </div>
-      <div class="work">
-        <img src="assets/work_kcity.jpg" alt="Weclean 服務啟德嘉匯">
-        <div class="work-info">
-          <span class="pill">啟德</span>
-          <b>嘉匯 KCITY</b>
-          <span>上門清洗分體式冷氣機</span>
-        </div>
-      </div>
-      <div class="work">
-        <img src="assets/work_shamshan.jpg" alt="Weclean 服務深井碧堤半島">
-        <div class="work-info">
-          <span class="pill">深井</span>
-          <b>碧堤半島</b>
-          <span>上門清洗分體式冷氣機</span>
-        </div>
-      </div>
-      <div class="work">
-        <img src="assets/work_bonpoint.jpg" alt="Weclean 服務西半山羅慧閣">
-        <div class="work-info">
-          <span class="pill">西半山</span>
-          <b>羅慧閣 Bon-Point</b>
-          <span>上門清洗分體式冷氣機</span>
-        </div>
-      </div>
-      <div class="work">
-        <img src="assets/work_juzhi.jpg" alt="Weclean 服務九龍站擎天半島">
-        <div class="work-info">
-          <span class="pill">九龍站</span>
-          <b>擎天半島</b>
-          <span>上門清洗分體式冷氣機</span>
-        </div>
-      </div>
-      <div class="work">
-        <img src="assets/detail_bare.jpg" alt="冷氣機拆機深層清洗細節">
-        <div class="work-info">
-          <span class="pill">專業工藝</span>
-          <b>全拆式深度清洗</b>
-          <span>蒸發器・豬籠扇・水盤逐一處理</span>
-        </div>
-      </div>
+          <b>將軍澳 · 日出康城 MALIBU</b>
+          <span>📍 專業冷氣清洗消毒</span>
+@@ -565,7 +563,7 @@
+    <div class="sec-head">
+      <span class="sec-tag">INSTANT QUOTE</span>
+      <h2>四合一綜合即時報價器</h2>
+      <p>勾選您需要的服務項目並填寫數量，系統將自動為您計算冷氣冬季 8 折優惠與總參考價</p>
+      <p>勾選您需要的服務項目並填寫數量，系統將自動為您計算冷氣冬季特惠價與總參考價</p>
     </div>
-
-    <!-- 屋苑現場宣傳 -->
-    <div class="promo-wall">
-      <div class="promo-intro">
-        <span class="sec-tag">SERVICE COVERAGE</span>
-        <h3>各大屋苑現場服務足跡</h3>
-        <p>由港島到新界，Weclean 的服務團隊走遍每個角落。每一張都是真實的屋苑服務紀錄，由將軍澳日出康城到西半山羅慧閣，服務足跡覆蓋全港九新界多個屋苑。</p>
-        <div class="promo-cities">
-          <span>將軍澳</span><span>東涌</span><span>啟德</span><span>馬鞍山</span>
-          <span>深井</span><span>西半山</span><span>九龍站</span><span>大角咀</span>
-          <span>北角</span><span>荃灣</span><span>中環</span>
+    <div class="quote-box">
+      <div class="q-form">
+@@ -574,14 +572,14 @@
+        <div class="service-section-box">
+          <label class="service-header-row">
+            <input type="checkbox" id="chk-ac" checked onchange="toggleService('ac')">
+            <span>❄️ 專業冷氣深層清洗 <span style="color:#e91e63; font-size:12px; font-weight:700; margin-left:6px;">(🔥 冬季限定 8 折優惠中)</span></span>
+            <span>❄️ 專業冷氣深層清洗 <span style="color:#e91e63; font-size:12px; font-weight:700; margin-left:6px;">(🔥 冬季限定特惠中)</span></span>
+          </label>
+          <div id="body-ac" class="service-content-body show">
+            <div class="field">
+              <label>選擇冷氣清洗計劃（主方案享 8 折）</label>
+              <label>選擇冷氣清洗計劃（主方案享冬日優惠）</label>
+              <select id="planType">
+                <option value="planA">A計劃（深層清洗＋消毒）- 冬季 8 折</option>
+                <option value="planB">B計劃（深層清洗＋銀離子防霉保約一年）- 冬季 8 折</option>
+                <option value="planA">A計劃（深層清洗＋消毒）- 冬季特惠</option>
+                <option value="planB">B計劃（深層清洗＋銀離子防霉保約一年）- 冬季特惠</option>
+              </select>
+            </div>
+            <div class="field">
+@@ -594,91 +592,91 @@
+              </div>
+            </div>
+            <div class="field">
+              <label>附加項目（維持原價，不參與 8 折）</label>
+              <label>附加項目（維持原價，不參與優惠）</label>
+              <div class="addon-row"><div class="addon-info"><b>室外機清洗</b><span>每部 $80</span></div><div class="addon-qty-box"><input type="number" id="addOutdoor" min="0" max="5" value="0"><span>部</span></div></div>
+              <div class="addon-row"><div class="addon-info"><b>浴室寶 / 抽氣扇</b><span>每部 $280</span></div><div class="addon-qty-box"><input type="number" id="addBath" min="0" max="5" value="0"><span>部</span></div></div>
+              <div class="addon-row"><div class="addon-info"><b>清洗洗衣機</b><span>每部 $150</span></div><div class="addon-qty-box"><input type="number" id="addWashing" min="0" max="5" value="0"><span>部</span></div></div>
+              <div class="addon-row"><div class="addon-info"><b>廚房抽風扇</b><span>每部 $350</span></div><div class="addon-qty-box"><input type="number" id="addKitchen" min="0" max="5" value="0"><span>部</span></div></div>
+            </div>
+            <div style="font-size:11.5px;color:var(--green-dark);font-weight:700;margin-top:4px">🎁 包免費通喉 ｜ 🛡️ 享30日售後無憂保養</div>
+          </div>
         </div>
-      </div>
-      <div class="promo-grid">
-        <figure class="promo-card"><img src="assets/poster_raw1_tl.jpg" alt="Weclean 服務將軍澳日出康城 MALIBU"><figcaption><b>將軍澳・日出康城 MALIBU</b><span>專業冷氣清洗消毒</span></figcaption></figure>
-        <figure class="promo-card"><img src="assets/poster_raw1_tr.jpg" alt="Weclean 服務東涌東環"><figcaption><b>東涌・東環 CENTURIAL</b><span>專業清洗消毒冷氣</span></figcaption></figure>
-        <figure class="promo-card"><img src="assets/poster_raw1_bl.jpg" alt="Weclean 服務啟德嘉峯匯"><figcaption><b>啟德・嘉峯匯</b><span>專業清洗消毒冷氣</span></figcaption></figure>
-        <figure class="promo-card"><img src="assets/poster_raw1_br.jpg" alt="Weclean 服務荃灣映日灣"><figcaption><b>荃灣・映日灣</b><span>專業清洗冷氣服務</span></figcaption></figure>
-        <figure class="promo-card"><img src="assets/poster_raw2_tl.jpg" alt="Weclean 服務荃灣環宇海灣"><figcaption><b>荃灣・環宇海灣</b><span>專業清洗消毒冷氣</span></figcaption></figure>
-        <figure class="promo-card"><img src="assets/poster_raw2_tr.jpg" alt="Weclean 服務大角咀君臨港"><figcaption><b>大角咀・君臨港</b><span>專業清洗冷氣服務</span></figcaption></figure>
-        <figure class="promo-card"><img src="assets/poster_raw2_bl.jpg" alt="Weclean 服務馬鞍山迎海"><figcaption><b>馬鞍山・迎海 GRANDVIEW</b><span>專業清洗消毒冷氣</span></figcaption></figure>
-        <figure class="promo-card"><img src="assets/poster_raw2_br.jpg" alt="Weclean 服務啟德嘉匯"><figcaption><b>啟德・嘉匯 KCITY</b><span>專業清洗冷氣服務</span></figcaption></figure>
-        <figure class="promo-card"><img src="assets/poster_raw3_tl.jpg" alt="Weclean 服務深井碧堤半島"><figcaption><b>深井・碧堤半島</b><span>專業清洗消毒冷氣</span></figcaption></figure>
-        <figure class="promo-card"><img src="assets/poster_raw3_tr.jpg" alt="Weclean 服務馬鞍山迎海"><figcaption><b>馬鞍山・迎海</b><span>專業清洗冷氣服務</span></figcaption></figure>
-        <figure class="promo-card"><img src="assets/poster_raw4_tl.jpg" alt="Weclean 服務北角柏傲山"><figcaption><b>北角・柏傲山</b><span>專業清洗消毒冷氣</span></figcaption></figure>
-        <figure class="promo-card"><img src="assets/poster_raw4_tr.jpg" alt="Weclean 服務西半山羅慧閣"><figcaption><b>西半山・羅慧閣</b><span>專業清洗冷氣服務</span></figcaption></figure>
-        <figure class="promo-card"><img src="assets/poster_raw4_bl.jpg" alt="Weclean 服務中環利源東街"><figcaption><b>中環・利源東街</b><span>專業清洗消毒冷氣</span></figcaption></figure>
-        <figure class="promo-card"><img src="assets/poster_raw4_br.jpg" alt="Weclean 服務九龍站擎天半島"><figcaption><b>九龍站・擎天半島</b><span>專業清洗冷氣服務</span></figcaption></figure>
+
+        <!-- 2. 除甲醛項目 -->
+        <div class="service-section-box">
+          <label class="service-header-row">
+            <input type="checkbox" id="chk-hcho" onchange="toggleService('hcho')">
+            <span>✨ 專業除甲醛服務</span>
+          </label>
+          <div id="body-hcho" class="service-content-body">
+            <div class="field">
+              <label>選擇除甲醛方案</label>
+              <select id="hchoPlan">
+                <option value="std">標準方案（基礎淨化）</option>
+                <option value="eco">升級方案（日本進口 ECO-C 無光觸媒）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>選擇實用面積範圍</label>
+              <select id="hchoAreaSize">
+                <option value="300">300呎或以下 (最低消費)</option>
+                <option value="500">301 - 500呎</option>
+                <option value="700">501 - 700呎</option>
+                <option value="900">701 - 900呎</option>
+                <option value="1100">901 - 1,100呎</option>
+                <option value="1500">1,100呎以上 (按實報)</option>
+              </select>
+            </div>
+            <div style="font-size:11.5px;color:var(--green-dark);font-weight:700">🎁 包施工前後雙重檢測 $0 (全免)</div>
+          </div>
+        </div>
+
+        <!-- 3. 床褥梳化清洗項目 -->
+        <div class="service-section-box">
+          <label class="service-header-row">
+            <input type="checkbox" id="chk-sofa" onchange="toggleService('sofa')">
+            <span>🛏️ 床褥與梳化深層清洗</span>
+          </label>
+          <div id="body-sofa" class="service-content-body">
+            <div class="field">
+              <label>床褥數量選擇</label>
+              <div class="addon-row"><div class="addon-info"><b>BB/小童床</b><span>$480/張</span></div><div class="addon-qty-box"><input type="number" id="bedKids" min="0" max="5" value="0"><span>張</span></div></div>
+              <div class="addon-row"><div class="addon-info"><b>單人床 (Single)</b><span>$680/張</span></div><div class="addon-qty-box"><input type="number" id="bedSingle" min="0" max="5" value="0"><span>張</span></div></div>
+              <div class="addon-row"><div class="addon-info"><b>雙人床 (Double)</b><span>$820/張</span></div><div class="addon-qty-box"><input type="number" id="bedDouble" min="0" max="5" value="0"><span>張</span></div></div>
+              <div class="addon-row"><div class="addon-info"><b>加大雙人床 (Queen)</b><span>$950/張</span></div><div class="addon-qty-box"><input type="number" id="bedQueen" min="0" max="5" value="0"><span>張</span></div></div>
+              <div class="addon-row"><div class="addon-info"><b>特大雙人床 (King)</b><span>$1,100/張</span></div><div class="addon-qty-box"><input type="number" id="bedKing" min="0" max="5" value="0"><span>張</span></div></div>
+            </div>
+            <div class="field">
+              <label>梳化數量選擇</label>
+              <div class="addon-row"><div class="addon-info"><b>單座位梳化</b><span>$450/個</span></div><div class="addon-qty-box"><input type="number" id="sofa1" min="0" max="5" value="0"><span>個</span></div></div>
+              <div class="addon-row"><div class="addon-info"><b>兩座位梳化</b><span>$680/個</span></div><div class="addon-qty-box"><input type="number" id="sofa2" min="0" max="5" value="0"><span>個</span></div></div>
+              <div class="addon-row"><div class="addon-info"><b>三座位梳化</b><span>$880/個</span></div><div class="addon-qty-box"><input type="number" id="sofa3" min="0" max="5" value="0"><span>個</span></div></div>
+              <div class="addon-row"><div class="addon-info"><b>L型 / 貴妃椅梳化</b><span>$1,180/張</span></div><div class="addon-qty-box"><input type="number" id="sofaL" min="0" max="5" value="0"><span>張</span></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 家居滅蟲項目 -->
+        <div class="service-section-box">
+          <label class="service-header-row">
+            <input type="checkbox" id="chk-pest" onchange="toggleService('pest')">
+            <span>🐜 家居滅蟲服務</span>
+          </label>
+          <div id="body-pest" class="service-content-body">
+            <div class="field">
+              <label>選擇滅蟲方案</label>
+              <select id="pestType">
+                <option value="680">一般微米級噴霧滅蟲（小型單位）- $680起</option>
+                <option value="980">標準全屋滅蟲（中型單位/防木蝨）- $980起</option>
+                <option value="1380">全面深層滅蟲及高溫除蟎套餐 - $1,380起</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 地區選擇 -->
+        <div class="field" style="margin-top:16px;border-top:1px solid var(--line);padding-top:16px">
+          <label>上門地區選擇</label>
+          <select id="area">
+            <option value="0">九龍 / 新界 / 其他地區（免隧道費）</option>
+            <option value="60">港島區（含隧道附加費 +$60）</option>
+@@ -691,91 +689,91 @@
+        <h3>📋 綜合報價單</h3>
+        <div id="qLines" style="margin:16px 0"></div>
+        <div style="font-size:11.5px;opacity:.9;margin-bottom:10px;background:rgba(255,255,255,.12);padding:8px 10px;border-radius:6px;line-height:1.5">
+          ❄️ <b>冷氣 Plan A / B 冬季 8 折優惠實施中</b><br>加配項目維持原價，所有服務均享 30 日售後無憂保障！
+          ❄️ <b>冷氣 Plan A / B 冬季特惠價實施中</b><br>加配項目維持原價，所有服務均享 30 日售後無憂保障！
+        </div>
+        <div style="font-size:11.5px;opacity:.8;margin-bottom:10px">✨ 24小時服務 ｜ 港九新界 ｜ 無隱藏式收費</div>
+
+        <div class="embed-note">
+          💡 <b>溫馨提示：</b>如屬特殊大型單位或隱閣施工，預約後會由專人與您最終確認細節。
+        </div>
+
+        <a href="#" id="waBtn" target="_blank" rel="noopener" class="btn btn-wa" style="background:#fff;color:var(--wa);width:100%;text-align:center;justify-content:center;margin-top:12px;padding:12px;font-size:14px;">💬 立即 WhatsApp 預約</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 數據 -->
-<div class="stats">
-  <div class="wrap stats-grid">
-    <div class="stat"><b>6</b><span>年服務經驗</span></div>
-    <div class="stat"><b>68</b><span>位全港服務夥伴</span></div>
-    <div class="stat"><b id="statServedCount">15,674</b><span>位已服務客戶（每日 +4）</span></div>
-    <div class="stat"><b>99%</b><span>細菌有效清除</span></div>
-  </div>
-</div>
-
-<!-- 評價 -->
-<section>
+<!-- 客戶真實好評區塊 -->
+<section id="reviews" class="reviews-sec">
   <div class="wrap">
     <div class="sec-head">
-      <span class="sec-tag">REVIEWS</span>
-      <h2>客戶怎麼說</h2>
-      <p>真實屋苑住戶的服務體驗</p>
+      <span class="sec-tag">CUSTOMER REVIEWS</span>
+      <h2>客戶真實好評與口碑見證</h2>
+      <p>感謝各區客戶對 Weclean 專業服務的真心推薦與五星好評</p>
     </div>
-    <div class="rev-grid">
-      <div class="rev">
-        <div class="stars">★★★★★</div>
-        <p>師傅好專業，拆開清洗好仔細，之後吹出嚟嘅風冇咁臭。做完仲教我點樣保養，服務態度好好，值得推薦！</p>
-        <div class="rev-author">
-          <div class="avatar">陳</div>
-          <div><b>陳太</b><span>將軍澳 · 日出康城</span></div>
-        </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <img src="assets/review_1.jpg" alt="Weclean 客戶好評見證 1">
       </div>
-      <div class="rev">
-        <div class="stars">★★★★★</div>
-        <p>第一次見師傅用咗防護膠膜包住部機，完工後間屋乾乾淨淨，一啲塵都冇跌落嚟。價錢又合理，會再叫佢。</p>
-        <div class="rev-author">
-          <div class="avatar">李</div>
-          <div><b>李先生</b><span>馬鞍山 · 迎海</span></div>
-        </div>
+      <div class="review-card">
+        <img src="assets/review_2.jpg" alt="Weclean 客戶好評見證 2">
       </div>
-      <div class="rev">
-        <div class="stars">★★★★★</div>
-        <p>灰塵咁多年嘅冷氣，清洗完真係企唔同。夏天用返慳電好多。除甲醛服務都做咗，小朋友敏感改善咗好多。</p>
-        <div class="rev-author">
-          <div class="avatar">黃</div>
-          <div><b>黃太</b><span>西半山 · 羅慧閣</span></div>
-        </div>
+      <div class="review-card">
+        <img src="assets/review_3.jpg" alt="Weclean 客戶好評見證 3">
       </div>
-      <div class="rev">
-        <div class="stars">★★★★★</div>
-        <p>半夜發現有曱甴，凌晨兩點 WhatsApp 都有應，原以為要等第二日，師傅一個鐘頭內就到。滅蟲效果好好，冇再見過。</p>
-        <div class="rev-author">
-          <div class="avatar">張</div>
-          <div><b>張先生</b><span>啟德 · 嘉匯</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section id="faq" style="background:var(--blue-softer)">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-tag">FAQ</span>
-      <h2>常見問題</h2>
-      <p>你可能想知道的答案</p>
-    </div>
-    <div class="faq">
-      <div class="faq-item">
-        <button class="faq-q">洗一部分體式冷氣機要多少錢？<span class="pm">+</span></button>
-        <div class="faq-a"><div>分體式（掛牆）冷氣機清洗由 <strong>$750 起</strong>（冬日限定 Plan A 1部 $630、Plan B 1部 $680）。窗口式 $650 起、天花式 $1,000 起、風喉式 $1,300 起。多台清洗可享優惠，最終價格會由師傅上門檢查後確認，$0 小費、冇隱藏收費。</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">你哋覆蓋全香港嗎？幾點可以上門？<span class="pm">+</span></button>
-        <div class="faq-a"><div>覆蓋港島、九龍、新界共 18 區，離島及偏遠地區亦可預約。我們 <strong>24 小時接受預約</strong>，包括深夜及假期。WhatsApp 留言後會盡快安排師傅上門。</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">清洗需要多久？會唔會整爛部機？<span class="pm">+</span></button>
-        <div class="faq-a"><div>一般一部分體式冷氣機約需 <strong>30-45 分鐘</strong>。所有電子零件會先用膠膜完整保護，高壓水槍只對可拆洗部件使用。全拆式清洗流程為：檢查 → 拆面板隔塵網 → 保護電子零件 → 專用清潔劑 → 高壓水槍清洗 → 抹乾重裝 → 運行測試 → 清理現場。</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">「通喉、去水盤、消毒、一個月保養」包括咩？<span class="pm">+</span></button>
-        <div class="faq-a"><div>服務費已包括：<strong>通喉</strong>（清理去水喉防止阻塞）、<strong>去水盤</strong>（清除水盤積水及滋生細菌）、<strong>消毒</strong>（Karcher 170°C 高溫蒸氣 + 美國 Pursue 消毒液）、<strong>一個月保養</strong>（完工後一個月內如需跟進服務免費處理）。</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">除甲醛及滅蟲服務適合邊啲情況？<span class="pm">+</span></button>
-        <div class="faq-a"><div>除甲醛適合新裝修、入伙、舊屋翻新後，或家中有長者、嬰兒、寵物。滅蟲服務使用微米級分子噴霧，可深入縫隙與蟲巢，殺除曱甴、烏蠅、螞蟻、跳蝨、白蟻、木蝨、潮蟲，兼備長效預防。適用於廚房、洗手間、客廳、睡房、下水道、床褥、寵物床、車內、花卉、衣櫃。</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">幾耐洗一次冷氣好？<span class="pm">+</span></button>
-        <div class="faq-a"><div>建議每年最少清洗 <strong>2 次</strong>，最理想是每 6 個月一次。冷氣機長期運作會累積灰塵、霉菌及油脂，影響氣質、製冷效能及耗電量。定期清洗可減少細菌滋生、降低電費開支，並延長機身壽命。</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta">
-  <div class="wrap cta-in">
-    <h2>即刻預約・全港九新界 24 小時服務</h2>
-    <p>WhatsApp 一句即可報價及安排上門。無論係洗冷氣、除甲醛定滅蟲，Weclean 全部幫你搞掂。</p>
-    <div class="cta-btns">
-      <a href="https://wa.me/85262572787?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%20Weclean%20%E6%B4%97%E5%86%B7%E6%B0%A3%E5%8F%8A%E5%AE%B6%E5%B1%85%E6%B8%85%E6%BD%94%E6%9C%8D%E5%8B%99%E5%A0%B1%E5%83%B9%EF%BC%8C%E8%AB%8B%E5%95%8F%E5%B9%BE%E6%99%82%E6%96%B9%E4%BE%BF%E5%AE%89%E6%8E%92%E4%B8%8A%E9%96%80%EF%BC%9F" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-lg">WhatsApp 立即預約</a>
-      <a href="tel:+85262572787" class="btn btn-ghost btn-lg">致電 6257 2787</a>
-      <a href="https://www.instagram.com/wecleannnn" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-lg">瀏覽 Instagram 案例</a>
-    </div>
-    <div class="cta-info">
-      <span>全港九新界 18 區</span>
-      <span>24 小時預約</span>
-      <span>$0 小費・無隱藏收費</span>
-      <span>含一個月保養</span>
     </div>
   </div>
 </section>
@@ -1163,229 +668,220 @@ footer h5{color:#fff;font-size:15px;margin-bottom:16px;font-weight:700}
 <!-- 頁腳 -->
 <footer>
   <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <img src="assets/logo_full.png" alt="Weclean">
-        <p>Weclean 專業清洗冷氣服務 — 成立六年，68 位服務夥伴遍佈全港九新界。專業清洗分體式冷氣機、家居清潔、除甲醛、滅蟲、床褥清洗、地板打蠟及玻璃清潔。</p>
-        <div class="social">
-          <a href="https://www.facebook.com/share/1GbJR6wmiv/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
-            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-          </a>
-          <a href="https://www.instagram.com/wecleannnn" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
-            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-          </a>
-          <a href="https://wa.me/85262572787?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%20Weclean%20%E6%B4%97%E5%86%B7%E6%B0%A3%E5%8F%8A%E5%AE%B6%E5%B1%85%E6%B8%85%E6%BD%94%E6%9C%8D%E5%8B%99%E5%A0%B1%E5%83%B9%EF%BC%8C%E8%AB%8B%E5%95%8F%E5%B9%BE%E6%99%82%E6%96%B9%E4%BE%BF%E5%AE%89%E6%8E%92%E4%B8%8A%E9%96%80%EF%BC%9F" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
-            <svg viewBox="0 0 32 32"><path d="M16.06 3C8.9 3 3.2 8.7 3.2 15.86c0 2.28.6 4.5 1.73 6.45L3 29.2l7.03-1.84a12.9 12.9 0 0 0 6.03 1.53h.01c7.15 0 12.96-5.7 12.96-12.86C28.97 8.7 23.2 3 16.06 3zm7.5 18.3c-.32.9-1.87 1.72-2.58 1.78-.66.06-1.3.1-2.1-.13-.48-.14-1.1-.34-1.9-.7-3.34-1.44-5.52-4.9-5.67-5.13-.15-.23-1.28-1.7-1.28-3.25s.81-2.3 1.1-2.62c.29-.32.63-.4.84-.4h.6c.19 0 .45-.07.7.54.26.62.87 2.15.95 2.3.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.75 1.23 1.6 1.99 1.1.98 2.02 1.28 2.31 1.43.3.15.47.13.64-.08.17-.2.74-.86.94-1.16.2-.3.39-.25.65-.15.26.1 1.68.79 1.97.93.3.15.5.22.57.35.07.13.07.75-.24 1.64z"/></svg>
-          </a>
-        </div>
-      </div>
-      <div>
-        <h5>服務項目</h5>
-        <ul class="foot-links">
-          <li><a href="#services">分體式冷氣清洗</a></li>
-          <li><a href="#services">家居清潔</a></li>
-          <li><a href="#services">除甲醛服務</a></li>
-          <li><a href="#services">家居殺蟲服務</a></li>
-          <li><a href="#services">床褥 / 沙發清洗</a></li>
-          <li><a href="#services">地板打蠟</a></li>
-          <li><a href="#services">清洗玻璃</a></li>
-        </ul>
-      </div>
-      <div>
-        <h5>快速連結</h5>
-        <ul class="foot-links">
-          <li><a href="#quote">即時報價</a></li>
-          <li><a href="#process">服務流程</a></li>
-          <li><a href="#tech">技術優勢</a></li>
-          <li><a href="#works">屋苑服務紀錄</a></li>
-          <li><a href="#faq">常見問題</a></li>
-          <li><a href="https://www.instagram.com/wecleannnn" target="_blank" rel="noopener noreferrer">Instagram (@wecleannnn)</a></li>
-          <li><a href="https://www.facebook.com/share/1GbJR6wmiv/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook 官方專頁</a></li>
-        </ul>
-      </div>
-      <div>
-        <h5>聯絡我們</h5>
-        <ul class="foot-contact">
-          <li><span class="ic">📞</span><div><a href="tel:+85262572787" style="font-weight:700;color:#fff">+852 6257 2787</a><br>24 小時接受預約</div></li>
-          <li><span class="ic">💬</span><div><a href="https://wa.me/85262572787?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%20Weclean%20%E6%B4%97%E5%86%B7%E6%B0%A3%E5%8F%8A%E5%AE%B6%E5%B1%85%E6%B8%85%E6%BD%94%E6%9C%8D%E5%8B%99%E5%A0%B1%E5%83%B9%EF%BC%8C%E8%AB%8B%E5%95%8F%E5%B9%BE%E6%99%82%E6%96%B9%E4%BE%BF%E5%AE%89%E6%8E%92%E4%B8%8A%E9%96%80%EF%BC%9F" target="_blank" rel="noopener noreferrer" style="color:#fff">WhatsApp 即時查詢</a><br>最快即時回覆</div></li>
-          <li><span class="ic">📸</span><div><a href="https://www.instagram.com/wecleannnn" target="_blank" rel="noopener noreferrer" style="color:#fff">IG: @wecleannnn</a><br><a href="https://www.facebook.com/share/1GbJR6wmiv/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="color:var(--green)">Facebook 專頁</a></div></li>
-          <li><span class="ic">📍</span><div>服務範圍：香港<br>港島 · 九龍 · 新界（18 區全覆蓋）</div></li>
-        </ul>
-      </div>
+    <p><strong>Weclean 專業清潔及冷氣清洗服務</strong></p>
+    <p>24小時服務 ｜ 港九新界 18區全覆蓋 ｜ 無隱藏式收費</p>
+    <div class="footer-socials">
+      <a href="https://www.facebook.com/share/1HfaDK8Qh5/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com/wecleannnn?obrf=YXVreGRteTlvYTJj" target="_blank" rel="noopener">Instagram</a>
     </div>
-    <div class="foot-bottom">
-      <span>© 2026 Weclean 專業清洗冷氣服務. All Rights Reserved.</span>
-      <span>價錢為參考價，最終以師傅上門檢查後報價為準 ｜ 網站由 Weclean 自家團隊維護</span>
-    </div>
+    <p style="font-size:11px;opacity:.7;margin-top:10px">© 2026 Weclean. All Rights Reserved.</p>
   </div>
 </footer>
 
-<!-- 浮動 WhatsApp -->
-<a href="https://wa.me/85262572787?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%20Weclean%20%E6%B4%97%E5%86%B7%E6%B0%A3%E5%8F%8A%E5%AE%B6%E5%B1%85%E6%B8%85%E6%BD%94%E6%9C%8D%E5%8B%99%E5%A0%B1%E5%83%B9%EF%BC%8C%E8%AB%8B%E5%95%8F%E5%B9%BE%E6%99%82%E6%96%B9%E4%BE%BF%E5%AE%89%E6%8E%92%E4%B8%8A%E9%96%80%EF%BC%9F" target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="WhatsApp 聯絡">
-  <svg viewBox="0 0 32 32"><path d="M16.06 3C8.9 3 3.2 8.7 3.2 15.86c0 2.28.6 4.5 1.73 6.45L3 29.2l7.03-1.84a12.9 12.9 0 0 0 6.03 1.53h.01c7.15 0 12.96-5.7 12.96-12.86C28.97 8.7 23.2 3 16.06 3zm7.5 18.3c-.32.9-1.87 1.72-2.58 1.78-.66.06-1.3.1-2.1-.13-.48-.14-1.1-.34-1.9-.7-3.34-1.44-5.52-4.9-5.67-5.13-.15-.23-1.28-1.7-1.28-3.25s.81-2.3 1.1-2.62c.29-.32.63-.4.84-.4h.6c.19 0 .45-.07.7.54.26.62.87 2.15.95 2.3.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.75 1.23 1.6 1.99 1.1.98 2.02 1.28 2.31 1.43.3.15.47.13.64-.08.17-.2.74-.86.94-1.16.2-.3.39-.25.65-.15.26.1 1.68.79 1.97.93.3.15.5.22.57.35.07.13.07.75-.24 1.64z"/></svg>
-</a>
-
 <script>
-// 導航滾動效果
-const nav=document.getElementById('nav');
-window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>12));
-// 手機選單
-const tl=document.getElementById('navToggle'),nl=document.getElementById('navLinks');
-tl.addEventListener('click',()=>nl.classList.toggle('open'));
-nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nl.classList.remove('open')));
+function animateCounter() {
+  const target = 15674;
+  const duration = 2000; 
+  const stepTime = 30;
+  const steps = duration / stepTime;
+  const increment = target / steps;
+  let current = 0;
 
-// ===== 每日自動 +4 服務客戶人數 =====
-(function(){
-  const baseDate = new Date(2026, 11, 15); // 2026年12月15日為基準
-  baseDate.setHours(0, 0, 0, 0);
+  const numElem = document.getElementById('counterNum');
+  const timer = setInterval(() => {
+    current += increment;
+    if (current >= target) {
+      current = target;
+      clearInterval(timer);
+    }
+    numElem.textContent = Math.floor(current).toLocaleString();
+  }, stepTime);
+}
+window.addEventListener('DOMContentLoaded', animateCounter);
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+function toggleService(type) {
+  const chk = document.getElementById('chk-' + type);
+  const body = document.getElementById('body-' + type);
+  if(chk.checked) {
+    body.classList.add('show');
+  } else {
+    body.classList.remove('show');
+  }
+  update();
+}
 
-  const diffDays = Math.max(0, Math.floor((today - baseDate) / (1000 * 60 * 60 * 24)));
-  const currentCount = 15674 + (diffDays * 4);
-  const formattedCount = currentCount.toLocaleString('en-US');
+const AC_RANGE = document.getElementById('acRange');
+const SLIDER_VAL = document.getElementById('sliderVal');
+const PLAN_TYPE = document.getElementById('planType');
+const ADD_OUTDOOR = document.getElementById('addOutdoor');
+const ADD_BATH = document.getElementById('addBath');
+const ADD_WASHING = document.getElementById('addWashing');
+const ADD_KITCHEN = document.getElementById('addKitchen');
+@@ -798,90 +796,110 @@
+const QLINES = document.getElementById('qLines');
+const WA_BTN = document.getElementById('waBtn');
 
-  const heroEl = document.getElementById('servedCount');
-  const statEl = document.getElementById('statServedCount');
-  if (heroEl) heroEl.textContent = formattedCount;
-  if (statEl) statEl.textContent = formattedCount;
-})();
+/* 精確設定冷氣特惠價與8折規則 */
+const PRICES_AC = {
+  planA: { 1: 680, 2: 1080, 3: 1250, 4: 1500, 5: 1750, 6: 2000, 7: 2250, 8: 2500 },
+  planB: { 1: 730, 2: 1200, 3: 1500, 4: 1850, 5: 2050, 6: 2300, 7: 2550, 8: 2800 }
+  planA: { 
+    1: 630,   // 1部專屬特惠
+    2: 930,   // 2部專屬特惠
+    3: 1000,  // 3部起照8折 ($1250 * 0.8)
+    4: 1200,  // 4部 ($1500 * 0.8)
+    5: 1400,  // 5部 ($1750 * 0.8)
+    6: 1600,  // 6部 ($2000 * 0.8)
+    7: 1800,  // 7部 ($2250 * 0.8)
+    8: 2000   // 8部 ($2500 * 0.8)
+  },
+  planB: { 
+    1: 680,   // 1部專屬特惠
+    2: 1000,  // 2部專屬特惠
+    3: 1200,  // 3部起照8折 ($1500 * 0.8)
+    4: 1480,  // 4部 ($1850 * 0.8)
+    5: 1640,  // 5部 ($2050 * 0.8)
+    6: 1840,  // 6部 ($2300 * 0.8)
+    7: 2040,  // 7部 ($2550 * 0.8)
+    8: 2240   // 8部 ($2800 * 0.8)
+  }
+};
 
-// ===== 即時報價邏輯 =====
-const AC_CHIPS=document.getElementById('acChips');
-const ADD_CHIPS=document.getElementById('addChips');
-const AC_TYPE=document.getElementById('acType');
-const AREA=document.getElementById('area');
-const QLINES=document.getElementById('qLines');
-const WA_BTN=document.getElementById('waBtn');
-const WINTER_BANNER=document.getElementById('winterBanner');
+const PRICES_HCHO = {
+  std: { 300: 600, 500: 880, 700: 1280, 900: 1680, 1100: 2080, 1500: 2500 },
+  eco: { 300: 880, 500: 1380, 700: 1880, 900: 2480, 1100: 3080, 1500: 3800 }
+};
 
-const ADDON_NAMES={'600':'家居清潔','1200':'除甲醛服務','900':'滅蟲服務','450':'床褥 / 沙發清洗','700':'地板打蠟','400':'清洗玻璃'};
+AC_RANGE.addEventListener('input', (e) => {
+  SLIDER_VAL.textContent = e.target.value + ' 部';
+  update();
+});
 
-function bindChips(container,isMulti){
-  container.querySelectorAll('.chip').forEach(c=>{
-    c.addEventListener('click',()=>{
-      if(isMulti){
-        c.classList.toggle('on');
-      }else{
-        container.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
-        c.classList.add('on');
+document.querySelectorAll('input, select').forEach(el => {
+  el.addEventListener('input', update);
+  el.addEventListener('change', update);
+});
+
+function update() {
+  let total = 0;
+  let html = '';
+  let msg = `你好，我想預約 Weclean 冬季優惠綜合服務：\n`;
+
+  const tunnel = parseInt(AREA.value) || 0;
+  const areaName = tunnel > 0 ? '港島區（含隧道費 +$60）' : '九龍/新界/其他地區';
+
+  let hasAnyService = false;
+
+  // 1. 冷氣清洗（主方案享 8 折，加配項目維持原價）
+  // 1. 冷氣清洗（套用專屬優惠價與 8 折）
+  if (document.getElementById('chk-ac').checked) {
+    hasAnyService = true;
+    const plan = PLAN_TYPE.value;
+    const qty = parseInt(AC_RANGE.value) || 1;
+    const originalBase = PRICES_AC[plan][qty] || PRICES_AC[plan][8];
+    const discountedBase = Math.round(originalBase * 0.8); // 計算 8 折後的金額
+    const discountedBase = PRICES_AC[plan][qty] || PRICES_AC[plan][8];
+    const originalBase = plan === 'planA' ? [680, 1080, 1250, 1500, 1750, 2000, 2250, 2500][qty-1] : [730, 1200, 1500, 1850, 2050, 2300, 2550, 2800][qty-1];
+    
+    total += discountedBase;
+
+    const planName = plan === 'planB' ? '冷氣B計劃（防霉）' : '冷氣A計劃';
+    html += `<div class="q-line"><span>❄️ ${planName} × ${qty}部 <span style="font-size:11px;color:#9CCB4A">(冬季8折)</span></span><b>$${discountedBase} <s style="font-size:11px;color:rgba(255,255,255,.6)">$${originalBase}</s></b></div>`;
+    msg += `• 冷氣清洗：${planName} 冬季8折 共 ${qty} 部 (折後 $${discountedBase}, 原價 $${originalBase})\n`;
+    html += `<div class="q-line"><span>❄️ ${planName} × ${qty}部 <span style="font-size:11px;color:#9CCB4A">(冬季特惠)</span></span><b>$${discountedBase} <s style="font-size:11px;color:rgba(255,255,255,.6)">$${originalBase}</s></b></div>`;
+    msg += `• 冷氣清洗：${planName} 冬季特惠 共 ${qty} 部 (折後 $${discountedBase}, 原價 $${originalBase})\n`;
+
+    // 加配項目（維持原價計算，不打折）
+    const addons = [
+      { name: '室外機清洗', qty: parseInt(ADD_OUTDOOR.value) || 0, price: 80 },
+      { name: '浴室寶/抽氣扇', qty: parseInt(ADD_BATH.value) || 0, price: 280 },
+      { name: '清洗洗衣機', qty: parseInt(ADD_WASHING.value) || 0, price: 150 },
+      { name: '廚房抽風扇', qty: parseInt(ADD_KITCHEN.value) || 0, price: 350 }
+    ];
+
+    addons.forEach(a => {
+      if (a.qty > 0) {
+        const sub = a.qty * a.price;
+        total += sub;
+        html += `<div class="q-line"><span>&nbsp;&nbsp;+ ${a.name} × ${a.qty} (原價)</span><b>$${sub}</b></div>`;
+        msg += `  - ${a.name} × ${a.qty} ($${sub})\n`;
       }
-      update();
     });
-  });
-}
-bindChips(AC_CHIPS,false);
-bindChips(ADD_CHIPS,true);
-
-AC_TYPE.addEventListener('change',update);
-AREA.addEventListener('change',update);
-
-function currentQty(){
-  const on=AC_CHIPS.querySelector('.chip.on');
-  return on?parseInt(on.dataset.v,10):0;
-}
-function currentAddons(){
-  return [...ADD_CHIPS.querySelectorAll('.chip.on')].map(c=>c.dataset.v);
-}
-function acTypeName(){
-  const sel=AC_TYPE.options[AC_TYPE.selectedIndex];
-  return sel.text.split('—')[0].trim();
-}
-function areaName(){
-  const sel=AREA.options[AREA.selectedIndex];
-  return sel.text;
-}
-function discount(qty){
-  if(qty>=5) return .8;
-  if(qty>=4) return .85;
-  if(qty>=3) return .9;
-  return 1;
-}
-
-// 季節優惠：11月至2月全單九折
-function seasonalDiscount(){
-  const m=new Date().getMonth()+1;
-  return (m===11||m===12||m===1||m===2)?0.9:1;
-}
-function isWinter(){
-  return seasonalDiscount()<1;
-}
-
-function update(){
-  if(WINTER_BANNER){
-    WINTER_BANNER.classList.toggle('hidden',!isWinter());
   }
 
-  const qty=currentQty();
-  AC_TYPE.disabled=(qty===0);
+  // 2. 除甲醛
+  if (document.getElementById('chk-hcho').checked) {
+    hasAnyService = true;
+    const plan = HCHO_PLAN.value;
+    const size = HCHO_AREA.value;
+    const base = PRICES_HCHO[plan][size] || 600;
+    total += base;
 
-  const unit=parseInt(AC_TYPE.value,10);
-  const qtyDisc=discount(qty);
-  const winDisc=seasonalDiscount();
-  const acs=qty>0?Math.round(unit*qty*qtyDisc*winDisc):0;
-  const addons=currentAddons();
-  const addTotal=Math.round(addons.reduce((s,v)=>s+parseInt(v,10),0)*winDisc);
-  const hasService=(qty>0||addons.length>0);
-  const area=hasService?parseInt(AREA.value,10):0;
-  const total=acs+addTotal+area;
-
-  let html='';
-  if(!hasService){
-    html=`<div class="q-price-empty">請在左側選擇至少一項冷氣清洗或家居服務，即可計算參考報價</div>`;
-  }else{
-    if(qty>0){
-      html+=`<div class="q-line"><span>${acTypeName()} × ${qty} 部</span><b>$${acs.toLocaleString()}</b></div>`;
-      if(qty>=3) html+=`<div class="q-line"><span style="font-size:13px">多部優惠折扣</span><b style="color:var(--green)">${Math.round(qtyDisc*100)}折</b></div>`;
-    }
-    addons.forEach(v=>{
-      html+=`<div class="q-line"><span>${ADDON_NAMES[v]}</span><b>$${Math.round(parseInt(v,10)*winDisc).toLocaleString()}</b></div>`;
-    });
-    if(isWinter()){
-      html+=`<div class="q-line"><span style="font-size:13px">冬季季節優惠（11月-2月）</span><b style="color:var(--green)">9折</b></div>`;
-    }
-    if(area>0) html+=`<div class="q-line"><span>${areaName()}交通</span><b>$${area}</b></div>`;
-    html+=`<div class="q-line total"><span>參考總價</span><b>$${total.toLocaleString()}</b></div>`;
+    const planLabel = plan === 'eco' ? '升級ECO-C' : '標準方案';
+    html += `<div class="q-line"><span>除甲醛 (${planLabel}, ${size}呎)</span><b>$${base}</b></div>`;
+    msg += `• 除甲醛：${planLabel} (${size}呎範圍) ($${base})\n`;
   }
-  QLINES.innerHTML=html;
 
-  const winNote=isWinter()?'• 冬季優惠（11月-2月）全單9折\n':'';
-  const acLine=qty>0?`• 冷氣清洗：${acTypeName()} × ${qty} 部\n`:'';
-  const addLine=addons.length?`• 其他服務：${addons.map(v=>ADDON_NAMES[v]).join('、')}\n`:'';
-  const msg=hasService
-    ?`你好，我想預約 Weclean 服務。\n\n報價參考：\n${acLine}${addLine}• 地區：${areaName()}\n${winNote}• 參考總價：$${total.toLocaleString()}\n\n請問幾時可以安排師傅上門？`
-    :`你好，我想查詢 Weclean 洗冷氣及家居清潔服務報價，請問幾時方便安排上門？`;
-  WA_BTN.href=`https://wa.me/85262572787?text=${encodeURIComponent(msg)}`;
+  // 3. 床褥梳化
+  if (document.getElementById('chk-sofa').checked) {
+    const items = [
+      { name: 'BB/小童床', qty: parseInt(BED_KIDS.value)||0, price: 480 },
+      { name: '單人床', qty: parseInt(BED_SINGLE.value)||0, price: 680 },
+      { name: '雙人床', qty: parseInt(BED_DOUBLE.value)||0, price: 820 },
+      { name: 'Queen床', qty: parseInt(BED_QUEEN.value)||0, price: 950 },
+      { name: 'King床', qty: parseInt(BED_KING.value)||0, price: 1100 },
+      { name: '單座梳化', qty: parseInt(SOFA_1.value)||0, price: 450 },
+      { name: '兩座梳化', qty: parseInt(SOFA_2.value)||0, price: 680 },
+      { name: '三座梳化', qty: parseInt(SOFA_3.value)||0, price: 880 },
+      { name: 'L型梳化', qty: parseInt(SOFA_L.value)||0, price: 1180 }
+    ];
+@@ -892,45 +910,45 @@
+      if(i.qty > 0) {
+        const sub = i.qty * i.price;
+        subTotalSofa += sub;
+        sofaMsgList.push(`${i.name}×${i.qty}`);
+        sofaMsgList.includes(i.name) ? '' : sofaMsgList.push(`${i.name}×${i.qty}`);
+      }
+    });
+
+    if(subTotalSofa > 0) {
+      hasAnyService = true;
+      total += subTotalSofa;
+      html += `<div class="q-line"><span>床褥梳化清潔 (${sofaMsgList.join(', ')})</span><b>$${subTotalSofa}</b></div>`;
+      msg += `• 床褥梳化清潔：${sofaMsgList.join(', ')} ($${subTotalSofa})\n`;
+    }
+  }
+
+  // 4. 家居滅蟲
+  if (document.getElementById('chk-pest').checked) {
+    hasAnyService = true;
+    const price = parseInt(PEST_TYPE.value) || 680;
+    total += price;
+    html += `<div class="q-line"><span>家居微米級噴霧滅蟲</span><b>$${price}起</b></div>`;
+    msg += `• 家居滅蟲服務 ($${price}起)\n`;
+  }
+
+  if (!hasAnyService) {
+    html = `<div style="font-size:12.5px;text-align:center;padding:15px;opacity:0.8">請於左側至少勾選一項您需要的服務</div>`;
+  } else {
+    if (tunnel > 0) {
+      total += tunnel;
+      html += `<div class="q-line"><span>港島區隧道費</span><b>$${tunnel}</b></div>`;
+      msg += `• 地區：${areaName} (+$60)\n`;
+    } else {
+      msg += `• 地區：${areaName}\n`;
+    }
+    html += `<div class="q-line total"><span>綜合參考總價 (已含冬季優惠)</span><b>$${total}</b></div>`;
+    msg += `• 綜合參考總價：$${total}\n請幫手安排！`;
+  }
+
+  QLINES.innerHTML = html;
+  WA_BTN.href = `https://wa.me/85262572787?text=${encodeURIComponent(msg)}`;
 }
 update();
-
-// FAQ 手風琴
-document.querySelectorAll('.faq-q').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    const item=btn.parentElement;
-    const body=item.querySelector('.faq-a');
-    const on=item.classList.contains('on');
-    document.querySelectorAll('.faq-item').forEach(x=>{
-      x.classList.remove('on');
-      x.querySelector('.faq-a').style.maxHeight=null;
-    });
-    if(!on){
-      item.classList.add('on');
-      body.style.maxHeight=body.scrollHeight+'px';
-    }
-  });
-});
-
-// 平滑滾動錨點修正
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click',e=>{
-    const href=a.getAttribute('href');
-    if(href==='#') return;
-    const t=document.querySelector(href);
-    if(t){e.preventDefault();window.scrollTo({top:t.offsetTop-72,behavior:'smooth'});}
-  });
-});
+</script>
+</body>
+</html>
 </script>
 </body>
 </html>
